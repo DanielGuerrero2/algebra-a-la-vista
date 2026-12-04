@@ -22,13 +22,14 @@ export function Button({ children, variant = 'default', className = '', icon, ..
 export function Field({ label, children, className = '' }) {
   return <label class={`flex min-w-0 flex-col gap-1.5 text-xs text-muted ${className}`}><span>{label}</span>{children}</label>;
 }
-export function Modal({ title, children, onClose, footer }) {
+export function Modal({ title, subtitle = null, size = 'default', children, onClose, footer }) {
   const ref = useRef();
   const titleId = useId();
   useEffect(() => { ref.current.showModal(); }, []);
-  return <dialog ref={ref} aria-labelledby={titleId} onClose={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }} class="modal m-auto w-[min(780px,94vw)] rounded-2xl border border-line bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/50 backdrop:backdrop-blur-sm">
-    <div class="flex items-center justify-between gap-4 border-b border-line bg-soft/60 px-6 py-4"><h2 id={titleId} class="font-display text-xl font-bold tracking-tight text-ink">{title}</h2><Button variant="ghost" aria-label="Cerrar ventana" onClick={onClose}><Icon name="close"/></Button></div>
-    <div class="max-h-[65vh] overflow-auto p-6">{children}</div>
-    {footer && <div class="border-t border-line bg-canvas px-6 py-4">{footer}</div>}
+  const widthClass = size === 'wide' ? 'w-[min(1040px,95vw)] modal-wide' : 'w-[min(780px,94vw)]';
+  return <dialog ref={ref} aria-labelledby={titleId} onClose={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }} class={`modal m-auto ${widthClass} rounded-[22px] border border-line/90 bg-paper p-0 text-ink shadow-2xl backdrop:bg-[#0e2f24]/30 backdrop:backdrop-blur-[3px]`}>
+    <div class="flex items-center justify-between gap-4 border-b border-line/75 bg-paper px-6 py-4 sm:px-7"><div class="min-w-0"><h2 id={titleId} class="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">{title}</h2>{subtitle && <p class="mt-0.5 text-xs font-medium text-muted">{subtitle}</p>}</div><Button variant="ghost" aria-label="Cerrar ventana" onClick={onClose}><Icon name="close"/></Button></div>
+    <div class="max-h-[80vh] overflow-auto bg-[#faf8f1] p-5 sm:p-7">{children}</div>
+    {footer && <div class="border-t border-line/75 bg-paper px-6 py-4 sm:px-7">{footer}</div>}
   </dialog>;
 }

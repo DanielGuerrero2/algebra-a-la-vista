@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { run } from '../src/core/engine.js';
+import { getOperationHighlights, getStepHighlights } from '../src/core/guide-highlights.js';
 import { build, compare } from '../src/core/lab-model.js';
 import { GUIDE_EXAMPLES, GUIDE_OPERATIONS } from '../src/data/guide.js';
 
@@ -57,6 +58,57 @@ test('cada base ofrece cinco ejemplos binarios válidos con resultados visibles'
         assert.deepEqual(left.types, right.types, `${index} ${symbol}: tipos compatibles`);
       }
       if (symbol === '÷') assert.ok(right.rows.length > 1, `${index}: el divisor muestra el sentido de «todos»`);
+    });
+  });
+});
+
+test('los resaltados didácticos de pasos identifican filas descartadas, columnas evaluadas y columnas eliminadas', () => {
+  GUIDE_EXAMPLES.forEach((example, index) => {
+    const [source, filtered, projected] = example.steps.map(step => run(step.expression, datasets[index].relations));
+    assert.equal(getStepHighlights(0, source, source, example.steps[0].expression), null);
+
+    const selectHighlights = getStepHighlights(1, source, filtered, example.steps[1].expression);
+    assert.ok(selectHighlights.conditionColumns.length >= 1, `${index}: detecta columna de condición`);
+    const keptRows = source.rows.filter(row => selectHighlights.rowStatus(row).tone === 'kept');
+    const removedRows = source.rows.filter(row => selectHighlights.rowStatus(row).tone === 'removed');
+    assert.equal(keptRows.length, filtered.rows.length);
+    assert.equal(removedRows.length, source.rows.length - filtered.rows.length);
+
+    const projectHighlights = getStepHighlights(2, filtered, projected, example.steps[2].expression);
+    assert.deepEqual(projectHighlights.keptColumns, projected.cols);
+    assert.equal(projectHighlights.removedColumns.length, filtered.cols.length - projected.cols.length);
+    projected.cols.forEach(col => assert.equal(projectHighlights.columnHighlights[col].tone, 'kept'));
+    projectHighlights.removedColumns.forEach(col => assert.equal(projectHighlights.columnHighlights[col].tone, 'removed'));
+  });
+});
+
+test('los resaltados didácticos de operaciones binarias clasifican enlaces, conjuntos y división en todas las bases', () => {
+  GUIDE_OPERATIONS.forEach((operations, index) => {
+    operations.forEach(({ symbol, expression, inputs }) => {
+      const [left, right] = inputs.map(input => run(input, datasets[index].relations));
+      const result = run(expression, datasets[index].relations);
+      const highlights = getOperationHighlights(symbol, left, right, result);
+      assert.ok(highlights && highlights.legend.length >= 2, `${index} ${symbol}: devuelve leyenda`);
+
+      if (symbol === '⋈') {
+        assert.ok(highlights.focusValues.length > 0, `${index} ⋈: ofrece valores de enlace para rastrear`);
+        const focused = getOperationHighlights(symbol, left, right, result, highlights.focusValues[0].key);
+        assert.ok(result.rows.some(row => focused.result.rowStatus(row).tone === 'focus'));
+      }
+      if (symbol === '−') {
+        const keptInLeft = left.rows.filter(row => highlights.left.rowStatus(row).tone === 'kept');
+        assert.equal(keptInLeft.length, result.rows.length, `${index} −: filas conservadas coinciden con el resultado`);
+      }
+      if (symbol === '∩') {
+        const sharedInLeft = left.rows.filter(row => highlights.left.rowStatus(row).tone === 'kept');
+        assert.equal(sharedInLeft.length, result.rows.length, `${index} ∩: filas en ambas coinciden con el resultado`);
+      }
+      if (symbol === '÷') {
+        assert.ok(highlights.focusValues.some(item => item.matched), `${index} ÷: al menos un candidato cumple todos`);
+        const winner = highlights.focusValues.find(item => item.matched);
+        const focusedWinner = getOperationHighlights(symbol, left, right, result, winner.key);
+        assert.ok(right.rows.every(row => focusedWinner.right.rowStatus(row).tone === 'focus'), `${index} ÷: el ganador cubre todos los requisitos`);
+      }
     });
   });
 });

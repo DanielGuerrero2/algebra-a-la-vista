@@ -70,7 +70,7 @@ export function LabPage() {
         </div>
       </main>
     </div>
-    {modal?.type === 'help' && <Modal title="Guía visual del laboratorio" onClose={() => setModal(null)}><VisualGuide data={w.data} dataset={w.location.dataset} onLoadExample={loadGuideExample}/></Modal>}
+    {modal?.type === 'help' && <Modal title="Guía visual del laboratorio" subtitle={`Base activa: ${w.data.title}`} size="wide" onClose={() => setModal(null)}><VisualGuide data={w.data} dataset={w.location.dataset} variant="modal" onLoadExample={loadGuideExample}/></Modal>}
     {modal?.type === 'table' && <Modal title={`${modal.name} · base original`} onClose={() => setModal(null)} footer={<Button variant="primary" onClick={() => { source(modal.name); setMenu(false); }}>Usar como tabla inicial <Icon name="arrow"/></Button>}><DataTable relation={run(modal.name, w.data.relations)} compact/></Modal>}
   </div>;
 }
