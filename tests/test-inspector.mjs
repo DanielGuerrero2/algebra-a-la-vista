@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { run, key } from '../src/core/engine.js';
-import { buildComparisonDiff, explainStep } from '../src/core/inspector-model.js';
+import { buildComparisonDiff, buildQueryTrace, describeOperation, explainStep } from '../src/core/inspector-model.js';
 
 const db = {
   Personas: [
@@ -66,4 +66,59 @@ test('buildComparisonDiff focuses on columns when schemas do not match', () => {
   assert.deepEqual(diff.extraColumns, ['ciudad']);
   assert.equal(diff.extraRowKeys.size, 0);
   assert.equal(diff.missingRowKeys.size, 0);
+});
+
+test('buildQueryTrace builds post-order steps with human-readable lineage and deltas', () => {
+  const root = run("π nombre ((σ ciudad = 'Chih' (Personas)) ⋈ Pedidos)", db);
+  const trace = buildQueryTrace(root);
+
+  assert.equal(trace.steps.length, 5);
+
+  const [s1, s2, s3, s4, s5] = trace.steps;
+  assert.equal(s1.name, 'Tabla');
+  assert.equal(s1.isLeaf, true);
+  assert.equal(s1.inputSummary, 'Tabla de origen');
+  assert.equal(s1.delta, '3 filas · 3 cols');
+  assert.equal(s1.outputIndex, 1);
+
+  assert.equal(s2.name, 'Selección');
+  assert.deepEqual(s2.inputIndexes, [0]);
+  assert.equal(s2.outputIndex, 3);
+  assert.equal(s2.inputSummary, 'Desde paso 1 (Personas)');
+  assert.equal(s2.delta, '3 → 2 filas');
+
+  assert.equal(s3.name, 'Tabla');
+  assert.equal(s3.node.label, 'Pedidos');
+  assert.equal(s3.outputIndex, 3);
+
+  assert.equal(s4.name, 'Join natural');
+  assert.deepEqual(s4.inputIndexes, [1, 2]);
+  assert.equal(s4.outputIndex, 4);
+  assert.equal(s4.inputSummary, 'Combina paso 2 y paso 3 (Pedidos)');
+  assert.equal(s4.delta, '2 y 4 → 2 filas');
+
+  assert.equal(s5.name, 'Proyección');
+  assert.equal(s5.isRoot, true);
+  assert.deepEqual(s5.inputIndexes, [3]);
+  assert.equal(s5.outputIndex, null);
+  assert.equal(s5.inputSummary, 'Desde paso 4');
+  assert.equal(s5.delta, '4 → 1 col · 2 → 1 fila');
+});
+
+test('buildQueryTrace flags empty steps and describes set, division, and rename operations', () => {
+  const empty = buildQueryTrace(run("σ ciudad = 'Norte' (Personas)", db));
+  assert.equal(empty.steps[1].isEmpty, true);
+  assert.equal(empty.steps[1].delta, '3 → 0 filas');
+
+  const diffTrace = buildQueryTrace(run("Personas − (σ ciudad = 'Chih' (Personas))", db));
+  assert.equal(diffTrace.steps.at(-1).name, 'Diferencia');
+  assert.equal(diffTrace.steps.at(-1).inputSummary, 'Paso 1 (Personas) menos paso 3');
+
+  const divTrace = buildQueryTrace(run('Pedidos ÷ Catalogo', db));
+  assert.equal(divTrace.steps.at(-1).name, 'División');
+  assert.equal(divTrace.steps.at(-1).inputSummary, 'Paso 1 (Pedidos) entre paso 2 (Catalogo)');
+
+  assert.equal(describeOperation(run('ρ P (Personas)', db)).name, 'Alias de tabla');
+  assert.equal(describeOperation(run('ρ personaId←id (Personas)', db)).name, 'Renombrar columnas');
+  assert.equal(describeOperation(run('Personas ▷ Pedidos', db)).name, 'Anti-join');
 });

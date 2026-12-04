@@ -5,6 +5,135 @@ function plural(count, singular, pluralWord) {
   return `${count} ${count === 1 ? singular : pluralWord}`;
 }
 
+export function describeOperation(node) {
+  const label = node?.label || '';
+  if (!node?.children?.length) {
+    return label === 'Nuevas filas'
+      ? { kind: 'literal', name: 'Filas nuevas', symbol: '{ }' }
+      : { kind: 'source', name: 'Tabla', symbol: '⊞' };
+  }
+  if (label.startsWith('σ')) return { kind: 'select', name: 'Selección', symbol: 'σ' };
+  if (label.startsWith('π')) return { kind: 'project', name: 'Proyección', symbol: 'π' };
+  if (label.startsWith('ρ')) {
+    return {
+      kind: 'rename',
+      name: label.includes('←') || label.includes('->') ? 'Renombrar columnas' : 'Alias de tabla',
+      symbol: 'ρ',
+    };
+  }
+  if (label === '×') return { kind: 'cross', name: 'Producto cartesiano', symbol: '×' };
+  if (label.startsWith('÷')) return { kind: 'divide', name: 'División', symbol: '÷' };
+  if (label.startsWith('⟕') || label.startsWith('leftjoin')) return { kind: 'leftjoin', name: 'Left outer join', symbol: '⟕' };
+  if (label.startsWith('⟖') || label.startsWith('rightjoin')) return { kind: 'rightjoin', name: 'Right outer join', symbol: '⟖' };
+  if (label.startsWith('⟗') || label.startsWith('fulljoin')) return { kind: 'fulljoin', name: 'Full outer join', symbol: '⟗' };
+  if (label.startsWith('⋉') || label.startsWith('semijoin')) return { kind: 'semijoin', name: 'Semijoin izquierdo', symbol: '⋉' };
+  if (label.startsWith('⋊') || label.startsWith('rightsemijoin')) return { kind: 'rightsemijoin', name: 'Semijoin derecho', symbol: '⋊' };
+  if (label.startsWith('▷') || label.startsWith('antijoin')) return { kind: 'antijoin', name: 'Anti-join', symbol: '▷' };
+  if (label.startsWith('⋈') || label.startsWith('join')) {
+    const isConditional = label.includes('=') || label.includes('<') || label.includes('>');
+    return {
+      kind: 'join',
+      name: label.includes('sin columnas comunes') ? 'Join (producto)' : isConditional ? 'Join condicional' : 'Join natural',
+      symbol: '⋈',
+    };
+  }
+  if (label.startsWith('−')) return { kind: 'difference', name: 'Diferencia', symbol: '−' };
+  if (label.startsWith('∪')) return { kind: 'union', name: 'Unión', symbol: '∪' };
+  if (label.startsWith('∩')) return { kind: 'intersect', name: 'Intersección', symbol: '∩' };
+  return { kind: 'operation', name: 'Operación', symbol: '∘' };
+}
+
+function buildInputSummary(node, kind, inputSteps) {
+  if (!inputSteps.length) {
+    return node.label === 'Nuevas filas' ? 'Relación escrita manualmente' : 'Tabla de origen';
+  }
+  if (inputSteps.length === 1) {
+    const src = inputSteps[0];
+    return src.isLeaf
+      ? `Desde paso ${src.stepNumber} (${src.node.label})`
+      : `Desde paso ${src.stepNumber}`;
+  }
+  const [left, right] = inputSteps;
+  const leftRef = left.isLeaf ? `paso ${left.stepNumber} (${left.node.label})` : `paso ${left.stepNumber}`;
+  const rightRef = right.isLeaf ? `paso ${right.stepNumber} (${right.node.label})` : `paso ${right.stepNumber}`;
+  if (kind === 'difference') return `${leftRef[0].toUpperCase() + leftRef.slice(1)} menos ${rightRef}`;
+  if (kind === 'divide') return `${leftRef[0].toUpperCase() + leftRef.slice(1)} entre ${rightRef}`;
+  if (kind === 'union') return `Une ${leftRef} y ${rightRef}`;
+  if (kind === 'intersect') return `Común entre ${leftRef} y ${rightRef}`;
+  return `Combina ${leftRef} y ${rightRef}`;
+}
+
+function buildStepDelta(node, kind) {
+  const rows = node.rows.length;
+  const cols = node.cols.length;
+  const rowText = plural(rows, 'fila', 'filas');
+  if (!node.children.length) {
+    return `${rowText} · ${plural(cols, 'col', 'cols')}`;
+  }
+  const left = node.children[0];
+  const right = node.children[1];
+  if (right) {
+    return `${left.rows.length} y ${right.rows.length} → ${rowText}`;
+  }
+  if (kind === 'project') {
+    const colChange = left.cols.length !== cols ? `${left.cols.length} → ${plural(cols, 'col', 'cols')}` : `${plural(cols, 'col', 'cols')}`;
+    const rowChange = left.rows.length !== rows ? ` · ${left.rows.length} → ${rowText}` : '';
+    return `${colChange}${rowChange}`;
+  }
+  if (kind === 'rename') {
+    return `${rowText} · ${plural(cols, 'col', 'cols')}`;
+  }
+  return `${left.rows.length} → ${rowText}`;
+}
+
+export function buildQueryTrace(root) {
+  const nodes = [];
+  const indexes = new Map();
+  const parentMap = new Map();
+  const depthMap = new Map();
+
+  function visit(current, depth, parent) {
+    depthMap.set(current, depth);
+    parentMap.set(current, parent);
+    current.children.forEach(child => visit(child, depth + 1, current));
+    indexes.set(current, nodes.length);
+    nodes.push(current);
+  }
+
+  if (root) visit(root, 0, null);
+
+  const steps = nodes.map((current, index) => {
+    const op = describeOperation(current);
+    const inputIndexes = current.children.map(child => indexes.get(child));
+    const parent = parentMap.get(current);
+    const outputIndex = parent ? indexes.get(parent) : null;
+    return {
+      index,
+      stepNumber: index + 1,
+      node: current,
+      isRoot: current === root,
+      isLeaf: current.children.length === 0,
+      isEmpty: current.rows.length === 0,
+      depth: depthMap.get(current) ?? 0,
+      ...op,
+      inputIndexes,
+      outputIndex,
+      inputSummary: '',
+      delta: buildStepDelta(current, op.kind),
+    };
+  });
+
+  steps.forEach(step => {
+    step.inputSummary = buildInputSummary(
+      step.node,
+      step.kind,
+      step.inputIndexes.map(i => steps[i]),
+    );
+  });
+
+  return { nodes, indexes, steps };
+}
+
 export function explainStep(node) {
   const input = node.children[0];
   const right = node.children[1];
