@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "proyecto": "Tienda escolar",
+  "descripcion": "Clientes y pedidos para practicar selección, proyección y join.",
+  "tablas": {
+    "Clientes": [
+      { "idCliente": 1, "nombre": "Ana", "ciudad": "Puebla" },
+      { "idCliente": 2, "nombre": "Luis", "ciudad": "Mérida" },
+      { "idCliente": 3, "nombre": "Sofía", "ciudad": "Puebla" }
+    ],
+    "Pedidos": [
+      { "idPedido": 101, "idCliente": 1, "total": 450 },
+      { "idPedido": 102, "idCliente": 2, "total": 320 },
+      { "idPedido": 103, "idCliente": 1, "total": 180 }
+    ]
+  }
+}

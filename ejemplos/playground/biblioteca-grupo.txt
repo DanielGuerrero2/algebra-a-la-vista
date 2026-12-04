@@ -1,0 +1,15 @@
+-- Ejemplo de documento TXT multi-tabla (compatible con RelaX)
+proyecto: Biblioteca
+descripcion: Libros y autores de ejemplo
+
+Libro = {
+id:number, titulo:string, idAutor:number
+1, 'Estructura de Datos', 10
+2, 'Bases de Datos', 20
+}
+
+Autor = {
+idAutor, nombre, pais
+10, 'Ana Pérez', México
+20, 'Luis Gómez', Chile
+}
