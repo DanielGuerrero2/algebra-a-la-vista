@@ -187,11 +187,11 @@ export function VisualBuilder({ relation, tables, expression, isExercise, intro,
           {hasSteps && <span class="query-chain-index">{i}</span>}
           <span class="min-w-0">
             <span class="block break-words font-mono text-[11px] font-semibold text-ink">{step.label}{step.children.length > 1 && <span class="font-sans font-normal text-muted"> · con {step.children[1].label}</span>}</span>
-            <span class="text-[10px] text-muted">{step.rows.length} {step.rows.length === 1 ? 'fila' : 'filas'} · {step.cols.length} cols</span>
+            <span class="text-[11px] text-muted">{step.rows.length} {step.rows.length === 1 ? 'fila' : 'filas'} · {step.cols.length} cols</span>
           </span>
         </li>)}
       </ol>
-      {hasSteps && <p class="query-chain-hint text-[10px] text-muted">Desliza para ver los pasos anteriores.</p>}
+      {hasSteps && <p class="query-chain-hint text-[11px] text-muted">Desliza para ver los pasos anteriores.</p>}
     </section>
 
     {!intro && <section class="operation-picker border-b border-line" aria-label="Operaciones disponibles">
@@ -312,7 +312,7 @@ export function VisualBuilder({ relation, tables, expression, isExercise, intro,
               <tbody>{preview.result.rows.slice(0, 3).map((row, index) => <tr key={index}>{preview.result.cols.map(column => <td key={column}>{String(row[column] ?? '')}</td>)}</tr>)}</tbody>
             </table>
           </div>
-          {preview.result.rows.length > 3 && <p class="mt-1.5 text-[10.5px] text-muted">Mostrando 3 de {preview.result.rows.length} filas.</p>}
+          {preview.result.rows.length > 3 && <p class="mt-1.5 text-[11px] text-muted">Mostrando 3 de {preview.result.rows.length} filas.</p>}
         </> : null)}
 
         <div class="builder-submit-row">
