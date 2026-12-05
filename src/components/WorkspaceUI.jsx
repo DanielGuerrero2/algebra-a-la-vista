@@ -41,24 +41,28 @@ export function QueryWorkspaceBody({ mode, instanceKey, expression, tables, root
   </div>;
 }
 
-export function QueryStatusBar({ id, stale, error, resultVisible, root, isExercise, showShortcut = false }) {
-  const hasError = !!error && !stale;
-  const text = stale
-    ? 'Cambios sin ejecutar · pulsa «Ejecutar» para actualizar resultados'
-    : error || (resultVisible && root
-      ? `Ejecutada · ${root.rows.length} ${root.rows.length === 1 ? 'fila' : 'filas'} · ${root.cols.length} ${root.cols.length === 1 ? 'columna' : 'columnas'}`
-      : isExercise ? 'Consulta lista para comprobar o ejecutar' : 'Consulta lista para ejecutar');
+export function QueryStatusBar({ id, stale, error, empty = false, resultVisible, root, isExercise, showShortcut = false }) {
+  const hasError = !empty && !!error && !stale;
+  const text = empty
+    ? 'Escribe una consulta para ejecutar'
+    : stale
+      ? 'Cambios sin ejecutar · pulsa «Ejecutar» para actualizar resultados'
+      : error || (resultVisible && root
+        ? `Ejecutada · ${root.rows.length} ${root.rows.length === 1 ? 'fila' : 'filas'} · ${root.cols.length} ${root.cols.length === 1 ? 'columna' : 'columnas'}`
+        : isExercise ? 'Consulta lista para comprobar o ejecutar' : 'Consulta lista para ejecutar');
 
   return <div id={id} role="status" class={`workspace-status-bar ${hasError ? 'has-error' : ''}`}>
-    <span class={`workspace-status-dot ${stale ? 'is-stale' : hasError ? 'is-error' : 'is-ok'}`}/>
+    <span class={`workspace-status-dot ${empty ? 'is-empty' : stale ? 'is-stale' : hasError ? 'is-error' : 'is-ok'}`}/>
     <span>{text}</span>
     {showShortcut && <span class="workspace-status-shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>}
   </div>;
 }
 
-export function EmptyState({ glyph, title, description, id, compact = false }) {
-  return <div class={`empty-state ${compact ? 'is-compact' : ''}`}>
-    {glyph && <span class="math empty-state-glyph" aria-hidden="true">{glyph}</span>}
+export function EmptyState({ glyph, illustration, tone = 'default', title, description, id, compact = false }) {
+  return <div class={`empty-state ${compact ? 'is-compact' : ''} ${tone === 'error' ? 'is-error' : ''}`}>
+    {illustration
+      ? <img src={illustration} alt="" class="empty-state-art" loading="lazy" decoding="async"/>
+      : glyph && <span class="math empty-state-glyph" aria-hidden="true">{glyph}</span>}
     {title && <h3 class="empty-state-title">{title}</h3>}
     {description && <p id={id} role={id ? 'status' : undefined} class="empty-state-copy">{description}</p>}
   </div>;

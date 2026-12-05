@@ -35,11 +35,28 @@ export function Inspector({ root, stale, error, comparison, explanation, pending
     () => (comparison && node && node === root ? buildComparisonDiff(node, comparison) : null),
     [comparison, node, root],
   );
+  const stepColumnHighlights = useMemo(() => {
+    if (!currentStep || !node || diff) return null;
+    if (['join', 'leftjoin', 'rightjoin', 'fulljoin', 'semijoin', 'rightsemijoin', 'antijoin'].includes(currentStep.kind) && node.children.length === 2) {
+      const rightCols = new Set(node.children[1].cols);
+      const shared = node.children[0].cols.filter(col => rightCols.has(col) && node.cols.includes(col));
+      return shared.length ? Object.fromEntries(shared.map(col => [col, { tone: 'focus', badge: 'Enlace' }])) : null;
+    }
+    if (currentStep.kind === 'project' && node.children.length === 1 && node.cols.length < node.children[0].cols.length) {
+      return Object.fromEntries(node.cols.map(col => [col, { tone: 'focus' }]));
+    }
+    if (currentStep.kind === 'rename' && node.children.length === 1) {
+      const prevCols = new Set(node.children[0].cols);
+      const renamed = node.cols.filter(col => !prevCols.has(col));
+      return renamed.length ? Object.fromEntries(renamed.map(col => [col, { tone: 'focus', badge: 'Renombrada' }])) : null;
+    }
+    return null;
+  }, [currentStep, node, diff]);
   const actualColumnHighlights = useMemo(
     () => (diff && !diff.columnsMatch && diff.extraColumns.length
       ? Object.fromEntries(diff.extraColumns.map(col => [col, 'extra']))
-      : null),
-    [diff],
+      : stepColumnHighlights),
+    [diff, stepColumnHighlights],
   );
   const expectedColumnHighlights = useMemo(
     () => (diff && !diff.columnsMatch && diff.missingColumns.length
@@ -58,11 +75,11 @@ export function Inspector({ root, stale, error, comparison, explanation, pending
     <div class="trace-header flex items-center justify-between gap-2 px-5 py-3">
       <div class="min-w-0">
         <h3 class="text-xs font-semibold text-ink">Recorrido de la consulta</h3>
-        {hasMultipleSteps && <p class="mt-0.5 text-[10.5px] text-muted">De las tablas de origen al resultado final · pulsa cualquier paso para inspeccionarlo</p>}
+        {hasMultipleSteps && <p class="mt-0.5 text-[11px] text-muted">De las tablas de origen al resultado final · pulsa cualquier paso para inspeccionarlo</p>}
       </div>
       {hasMultipleSteps && <div class="flex shrink-0 items-center gap-2">
         <button type="button" class="step-arrow" aria-label="Paso anterior" disabled={index === 0} onClick={() => setSelected(index - 1)}>←</button>
-        <span class="whitespace-nowrap text-[10px] tabular-nums text-muted">{index + 1} / {trace.steps.length}</span>
+        <span class="whitespace-nowrap text-[11px] tabular-nums text-muted">{index + 1} / {trace.steps.length}</span>
         <button type="button" class="step-arrow" aria-label="Paso siguiente" disabled={index === trace.steps.length - 1} onClick={() => setSelected(index + 1)}>→</button>
       </div>}
     </div>
@@ -138,7 +155,7 @@ export function Inspector({ root, stale, error, comparison, explanation, pending
         <span id="resultNote">{node.rows.length} {node.rows.length === 1 ? 'fila' : 'filas'} · {node.cols.length} {node.cols.length === 1 ? 'columna' : 'columnas'}</span>
         <div class="flex items-center gap-2">
           {!currentStep.isRoot && <button type="button" class="trace-jump-final" onClick={() => setSelected(trace.steps.length - 1)}>Ir al final</button>}
-          <span class="rounded-full border border-brand/20 bg-soft px-2.5 py-0.5 text-[9.5px] font-bold tracking-wider text-brand">{currentStep.isRoot ? 'FINAL' : `PASO ${index + 1} DE ${trace.steps.length}`}</span>
+          <span class="rounded-full border border-brand/20 bg-soft px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-brand">{currentStep.isRoot ? 'FINAL' : `PASO ${index + 1} DE ${trace.steps.length}`}</span>
         </div>
       </div>
       {!comparison && stepNavigator}
@@ -157,7 +174,7 @@ export function Inspector({ root, stale, error, comparison, explanation, pending
       <div id="result" aria-live="polite" class="min-h-40"><div key={`${index}:${node.label}:${node.rows.length}`} class="result-fade"><DataTable relation={node} columnHighlights={actualColumnHighlights} rowStatus={actualRowStatus}/></div></div>
       {comparison && <div class="border-y border-line"><div class="bg-highlight-soft px-5 py-3"><h3 class="text-xs font-bold text-ink">Resultado esperado</h3><p class="mt-0.5 text-[11px] text-muted">{diff && !diff.columnsMatch ? 'Las columnas marcadas como «Falta» deben aparecer en tu proyección.' : diff && diff.missingCount > 0 ? 'Las filas marcadas como «Falta» no aparecen en tu resultado actual.' : 'Compáralo con tu consulta actual.'}</p></div><DataTable relation={comparison} label="Resultado esperado" compact columnHighlights={expectedColumnHighlights} rowStatus={expectedRowStatus}/></div>}
       {comparison && stepNavigator}
-      {explanation && <div class="notice-enter mx-4 my-4 rounded-xl border border-brand/25 bg-soft p-4" aria-label="Explicación del reto resuelto"><p class="eyebrow text-brand">RETO RESUELTO</p><h3 class="mt-1 font-display text-base font-bold text-ink">¿Por qué funciona tu respuesta?</h3><div class="mt-3 grid gap-3 text-xs leading-relaxed sm:grid-cols-2"><div><strong class="text-brand">Qué demuestra el resultado</strong><p class="mt-1 text-muted">{explanation.result}</p></div><div><strong class="text-brand">La idea algebraica</strong><p class="mt-1 text-muted">{explanation.reason}</p></div></div></div>}
-    </> : <EmptyState glyph={error ? '∅' : '⋈'} title={error ? 'Revisa la expresión' : stale ? 'Tu consulta cambió' : 'Resultado pendiente'} description={error || (stale ? 'Ejecuta la expresión para actualizar las filas y recorrer sus pasos.' : pendingText)} id="result"/>}
+      {explanation && <div class="solved-card notice-enter mx-4 my-4 rounded-xl p-4" aria-label="Explicación del reto resuelto"><div class="flex items-center gap-2"><span class="solved-badge" aria-hidden="true">✓</span><p class="eyebrow !mb-0 text-brand">RETO RESUELTO</p></div><h3 class="mt-2 font-display text-base font-bold text-ink">¿Por qué funciona tu respuesta?</h3><div class="mt-3 grid gap-3 text-xs leading-relaxed sm:grid-cols-2"><div><strong class="text-brand">Qué demuestra el resultado</strong><p class="mt-1 text-muted">{explanation.result}</p></div><div><strong class="text-brand">La idea algebraica</strong><p class="mt-1 text-muted">{explanation.reason}</p></div></div></div>}
+    </> : <EmptyState glyph={error ? '!' : '⋈'} illustration={!error && !stale ? `${import.meta.env.BASE_URL}assets/illustrations/ilustracion-guia-laboratorio-lupa-320.png` : undefined} tone={error ? 'error' : 'default'} title={error ? 'Revisa la expresión' : stale ? 'Tu consulta cambió' : 'Resultado pendiente'} description={error || (stale ? 'Ejecuta la expresión para actualizar las filas y recorrer sus pasos.' : pendingText)} id="result"/>}
   </section>;
 }
