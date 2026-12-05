@@ -6,7 +6,8 @@ import { Icon } from './ui.jsx';
 import { VisualGuide } from './VisualGuide.jsx';
 import { StepCards } from './WorkspaceUI.jsx';
 
-export function LandingHero({ exerciseTotal, datasetTotal }) {
+export function LandingHero({ exerciseTotal, datasetTotal, filterRows = [], filterMinimum = 1000000 }) {
+  const passing = filterRows.filter(row => row.precio > filterMinimum).length;
   return <section class="landing-hero" aria-labelledby="landing-title">
     <div class="landing-intro">
       <div class="landing-hero-identity">
@@ -25,11 +26,16 @@ export function LandingHero({ exerciseTotal, datasetTotal }) {
       </div>
       <div class="landing-hero-content">
         <div class="landing-hero-stage">
-          <span class="landing-float-chip landing-float-1 math" aria-hidden="true">σ</span>
-          <span class="landing-float-chip landing-float-2 math" aria-hidden="true">π</span>
-          <span class="landing-float-chip landing-float-3 math" aria-hidden="true">⋈</span>
           <figure class="landing-illustration"><img src={`${import.meta.env.BASE_URL}assets/brand/brand-icon-cartoon-880.webp`} width="880" height="880" alt="Ilustración de una base de datos verde con dos tablas conectadas por un enlace dorado." fetchPriority="high"/></figure>
         </div>
+        {filterRows.length > 0 && <div class="hero-filter" role="img" aria-label={`Ejemplo animado: la selección precio mayor a ${filterMinimum.toLocaleString('es-MX')} conserva ${passing} de ${filterRows.length} casas.`}>
+          <div class="hero-filter-head" aria-hidden="true"><span class="math hero-filter-op">σ</span><code>precio &gt; {filterMinimum.toLocaleString('es-MX')}</code><span class="hero-filter-count">{passing}/{filterRows.length}</span></div>
+          <ol class="hero-filter-rows" aria-hidden="true">
+            {filterRows.map((row, index) => <li key={row.numCasa} class={row.precio > filterMinimum ? 'is-pass' : 'is-fail'} style={{ '--i': index }}>
+              <span>{row.ciudad}</span><span>${row.precio.toLocaleString('es-MX')}</span>
+            </li>)}
+          </ol>
+        </div>}
       </div>
     </div>
   </section>;

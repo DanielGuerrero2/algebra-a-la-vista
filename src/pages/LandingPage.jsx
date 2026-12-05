@@ -4,6 +4,8 @@ import { run } from '../core/engine.js';
 import { SiteHeader } from '../components/SiteHeader.jsx';
 import { LandingHero, LandingDemo, LandingGuide, LandingMethod, LandingFooter } from '../components/LandingSections.jsx';
 
+const heroRows = datasets[0].relations.Casa.slice(0, 5).map(({ numCasa, ciudad, precio }) => ({ numCasa, ciudad, precio }));
+
 export function LandingPage() {
   const [minimum, setMinimum] = useState(1000000);
   const rootRef = useRef(null);
@@ -36,9 +38,9 @@ export function LandingPage() {
   }, []);
 
   return <div ref={rootRef} class="landing">
-    <SiteHeader current="inicio" mainId="landing-main"/>
+    <SiteHeader current="inicio" mainId="landing-main" className="workspace-header sticky top-0 z-30"/>
     <main id="landing-main" tabIndex={-1}>
-      <LandingHero exerciseTotal={exerciseTotal} datasetTotal={datasets.length}/>
+      <LandingHero exerciseTotal={exerciseTotal} datasetTotal={datasets.length} filterRows={heroRows}/>
       <LandingDemo minimum={minimum} onMinimumChange={setMinimum} expression={expression} result={result}/>
       <LandingGuide data={datasets[0]}/>
       <LandingMethod/>
