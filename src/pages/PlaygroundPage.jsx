@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
 import { parseImportFile } from '../core/playground-import.js';
 import { loadPlayground, savePlayground } from '../core/playground-storage.js';
-import { createSession } from '../core/session.js';
+import { createSession, reduceSession } from '../core/session.js';
 import { reducePlaygroundProjects } from '../core/playground-projects.js';
 import { run } from '../core/engine.js';
 import { SiteHeader } from '../components/SiteHeader.jsx';
@@ -17,8 +17,17 @@ export function PlaygroundPage() {
   const { tables, queries, mode } = project;
   const dispatchQueries = action => dispatchProjects({ type: 'query', action });
   const activeTab = queries.tabs.find(tab => tab.id === queries.activeId);
-  const work = activeTab.work;
-  const dispatch = action => dispatchQueries({ type: 'session', action });
+  const tabKey = `${project.id}:${activeTab.id}`;
+  const [codeWorks, setCodeWorks] = useState({});
+  const visualWork = activeTab.work;
+  const codeWork = codeWorks[tabKey] || createSession(visualWork.source);
+  const work = mode === 'code' ? codeWork : visualWork;
+  const dispatchVisual = action => dispatchQueries({ type: 'session', action });
+  const dispatchCode = action => setCodeWorks(current => {
+    const base = current[tabKey] || createSession(visualWork.source);
+    return { ...current, [tabKey]: reduceSession(base, action) };
+  });
+  const dispatch = mode === 'code' ? dispatchCode : dispatchVisual;
   const [notice, setNotice] = useState(saved.warning ? { kind: 'error', text: saved.warning } : null);
   const [importNotice, setImportNotice] = useState(null);
   const [showData, setShowData] = useState(false);
@@ -89,6 +98,11 @@ export function PlaygroundPage() {
   }
 
   function closeQuery(id) {
+    setCodeWorks(current => {
+      const next = { ...current };
+      delete next[`${project.id}:${id}`];
+      return next;
+    });
     dispatchQueries({ type: 'close', id });
     setNotice(null);
   }
@@ -160,7 +174,8 @@ export function PlaygroundPage() {
   }
 
   function changeMode(next) {
-    if (next === 'visual' && stale && !execute(work.expression, false)) return;
+    if (next === mode) return;
+    setNotice(null);
     dispatchProjects({ type: 'mode', mode: next });
   }
 

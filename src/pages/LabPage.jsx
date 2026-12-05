@@ -11,9 +11,9 @@ import { SiteHeader } from '../components/SiteHeader.jsx';
 import { ExerciseBrief, LabQueryPanel, LabResultPanel } from '../components/LabSections.jsx';
 
 export function LabPage() {
-  const w = useWorkspace();
-  const checkNotice = w.notice?.source === 'check' ? w.notice : null;
   const [mode, setMode] = useState('visual');
+  const w = useWorkspace(mode);
+  const checkNotice = w.notice?.source === 'check' ? w.notice : null;
   const [mobileView, setMobileView] = useState('query');
   const [menu, setMenu] = useState(false);
   const [modal, setModal] = useState(null);
@@ -27,7 +27,8 @@ export function LabPage() {
   }, []);
 
   function switchMode(next) {
-    if (next === 'visual' && w.stale && !w.execute(undefined, false)) return;
+    if (next === mode) return;
+    w.clearFeedback();
     setMode(next);
   }
   function showPanel(next) {
@@ -41,12 +42,12 @@ export function LabPage() {
   }
   function showResult() { if (w.execute()) showPanel('result'); }
   function checkExercise() {
-    if (w.check()) confetti({ particleCount: 110, spread: 85, startVelocity: 38, origin: { y: 0.3 }, colors: ['#16a34a', '#f97316', '#facc15', '#ec4899', '#38bdf8', '#8b5cf6'], zIndex: 60, disableForReducedMotion: true });
+    if (w.check()) confetti({ particleCount: 110, spread: 85, startVelocity: 38, origin: { y: 0.3 }, colors: ['#156348', '#2d8662', '#f5d77a', '#c99a3a', '#c5e6d2', '#fffef9'], zIndex: 60, disableForReducedMotion: true });
     showPanel('result');
   }
   function source(name) { w.action('source', { source: name }); setModal(null); }
   function loadGuideExample(expression) {
-    w.edit(expression);
+    w.edit(expression, 'code');
     setMode('code');
     setModal(null);
     setMobileView('query');
@@ -59,14 +60,14 @@ export function LabPage() {
       <Sidebar workspace={w} open={menu} onClose={() => setMenu(false)} onInspect={name => setModal({ type: 'table', name })}/>
       <main id="workspace" tabIndex={-1} inert={menu || undefined} class="lab-workspace min-w-0 flex-1 px-4 py-5 sm:px-5 2xl:px-8 2xl:py-7">
         <div class="mx-auto max-w-[1480px]">
-          <ExerciseBrief workspace={w} onSolution={() => { w.solution(); setMode('code'); }} onCheck={checkExercise} onGuide={() => setModal({ type: 'help' })}/>
+          <ExerciseBrief workspace={w} onSolution={w.solution} onCheck={checkExercise} onGuide={() => setModal({ type: 'help' })}/>
           <WorkspaceNotice id="feedback" notice={checkNotice ? null : w.notice}/>
-          <div class="workspace-switch mb-4 flex gap-1 rounded-lg border border-line bg-white p-1 xl:hidden" role="group" aria-label="Panel visible"><button aria-pressed={mobileView === 'query'} aria-controls="query-panel" class={`flex-1 rounded-md py-2 text-xs ${mobileView === 'query' ? 'bg-brand text-white' : 'text-muted'}`} onClick={() => showPanel('query')}>Consulta</button><button aria-pressed={mobileView === 'result'} aria-controls="result-panel" class={`flex-1 rounded-md py-2 text-xs ${mobileView === 'result' ? 'bg-brand text-white' : 'text-muted'}`} onClick={() => showPanel('result')}>Resultados {w.work.resultVisible && w.root && <span class="ml-1 text-[10px]">({w.root.rows.length})</span>}</button></div>
+          <div class="workspace-switch mb-4 flex gap-1 rounded-lg border border-line bg-paper p-1 xl:hidden" role="group" aria-label="Panel visible"><button aria-pressed={mobileView === 'query'} aria-controls="query-panel" class={`flex-1 rounded-md py-2 text-xs ${mobileView === 'query' ? 'bg-primary text-primary-foreground' : 'text-muted'}`} onClick={() => showPanel('query')}>Consulta</button><button aria-pressed={mobileView === 'result'} aria-controls="result-panel" class={`flex-1 rounded-md py-2 text-xs ${mobileView === 'result' ? 'bg-primary text-primary-foreground' : 'text-muted'}`} onClick={() => showPanel('result')}>Resultados {w.work.resultVisible && w.root && <span class="ml-1 text-[11px]">({w.root.rows.length})</span>}</button></div>
           <div class="workspace-grid grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] 2xl:gap-5">
             <LabQueryPanel workspace={w} mode={mode} mobileView={mobileView} editorFocusRequest={editorFocusRequest} onModeChange={switchMode} onShowResult={showResult} onShowEditor={() => setMode('code')}/>
             <LabResultPanel workspace={w} mobileView={mobileView} notice={checkNotice}/>
           </div>
-          <footer class="mt-5 flex flex-wrap items-center justify-between gap-3 pb-2 text-[10px] text-muted"><span class="flex items-center gap-1.5"><Icon name="check" size={12}/>{w.storageOk ? 'Trabajo guardado en este navegador' : 'Guardado no disponible; el trabajo se mantiene en esta sesión'}</span>{w.task && <Button variant="ghost" className="text-[10px]" onClick={w.nextExercise}>Siguiente ejercicio <Icon name="arrow" size={13}/></Button>}<p class="w-full pt-2 text-center text-[9px] text-muted/80">Semántica de conjuntos · Sin filas duplicadas · La base original no se modifica</p></footer>
+          <footer class="mt-5 flex flex-wrap items-center justify-between gap-3 pb-2 text-[11px] text-muted"><span class="flex items-center gap-1.5"><Icon name="check" size={12}/>{w.storageOk ? 'Trabajo guardado en este navegador' : 'Guardado no disponible; el trabajo se mantiene en esta sesión'}</span>{w.task && <Button variant="ghost" className="text-[11px]" onClick={w.nextExercise}>Siguiente ejercicio <Icon name="arrow" size={13}/></Button>}<p class="w-full pt-2 text-center text-[11px] text-muted/80">Semántica de conjuntos · Sin filas duplicadas · La base original no se modifica</p></footer>
         </div>
       </main>
     </div>

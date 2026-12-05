@@ -16,22 +16,46 @@ function validLocation(location) {
 }
 const keyFor = location => `${location.dataset}:${location.exercise ?? 'free'}`;
 
+function serializeSession(session) {
+  return {
+    source: session.source, expression: session.expression, history: session.history,
+    historyIndex: session.index, assisted: session.assisted,
+  };
+}
+
 function load(location, drafts) {
   const data = datasets[location.dataset];
   const saved = drafts[keyFor(location)] || {};
   const initial = Object.keys(data.relations).find(name => new RegExp(`\\b${name}\\b`).test(data.exercises[location.exercise]?.expression || ''));
   const source = Object.hasOwn(data.relations, saved.source) ? saved.source : initial || Object.keys(data.relations)[0];
-  return createSession(source, saved);
+  const visualSaved = saved.visualDraft || (saved.assisted ? {} : saved);
+  const visualSource = Object.hasOwn(data.relations, visualSaved.source) ? visualSaved.source : source;
+  let visual = createSession(visualSource, visualSaved);
+  try { run(visual.executed, data.relations); }
+  catch { visual = createSession(visualSource); }
+  const codeSaved = saved.codeDraft || saved;
+  const codeSource = Object.hasOwn(data.relations, codeSaved.source) ? codeSaved.source : source;
+  const code = createSession(codeSource, codeSaved);
+  return { visual, code };
 }
 
-export function useWorkspace() {
+function reduceModeSessions(state, action) {
+  if (action.type === 'loadAll') return action.sessions;
+  const target = action.mode === 'code' ? 'code' : 'visual';
+  return { ...state, [target]: reduceSession(state[target], action.sessionAction) };
+}
+
+export function useWorkspace(mode = 'visual') {
+  const activeMode = mode === 'code' ? 'code' : 'visual';
   const [location, setLocation] = useState(() => validLocation(read('lab-location-v3', {})));
   const drafts = useRef(null);
   if (drafts.current === null) {
     const stored = read('lab-drafts-v2', {});
     drafts.current = stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
   }
-  const [work, dispatch] = useReducer(reduceSession, null, () => load(location, drafts.current));
+  const [sessions, dispatchSessions] = useReducer(reduceModeSessions, null, () => load(location, drafts.current));
+  const work = sessions[activeMode];
+  const dispatch = (sessionAction, targetMode = activeMode) => dispatchSessions({ mode: targetMode, sessionAction });
   const [solved, setSolved] = useState(() => {
     const saved = read('lab-progress', []);
     return Array.isArray(saved) ? [...new Set(saved.filter(id => {
@@ -50,10 +74,16 @@ export function useWorkspace() {
   }, [work.executed, data]);
   const stale = work.expression !== work.executed;
 
-  function persist(currentLocation = location, session = work) {
+  function clearFeedback() {
+    setNotice(null);
+    setComparison(null);
+  }
+
+  function persist(currentLocation = location, currentSessions = sessions) {
     drafts.current[keyFor(currentLocation)] = {
-      source: session.source, expression: session.expression, history: session.history,
-      historyIndex: session.index, assisted: session.assisted,
+      ...serializeSession(currentSessions.visual),
+      visualDraft: serializeSession(currentSessions.visual),
+      codeDraft: serializeSession(currentSessions.code),
     };
     try {
       localStorage.setItem('lab-drafts-v2', JSON.stringify(drafts.current));
@@ -61,30 +91,30 @@ export function useWorkspace() {
       setStorageOk(true);
     } catch { setStorageOk(false); }
   }
-  useEffect(() => { persist(); }, [work, location]);
+  useEffect(() => { persist(); }, [sessions, location]);
 
   function navigate(dataset, exercise) {
     persist();
     const next = validLocation({ dataset, exercise });
-    dispatch({ type: 'load', session: load(next, drafts.current) });
+    dispatchSessions({ type: 'loadAll', sessions: load(next, drafts.current) });
     setLocation(next);
     setNotice(null);
     setComparison(null);
   }
-  function execute(expression = work.expression, showResult = true) {
+  function execute(expression = work.expression, showResult = true, targetMode = activeMode) {
     try {
       run(expression, data.relations);
-      dispatch({ type: 'execute', expression, valid: true, showResult });
+      dispatch({ type: 'execute', expression, valid: true, showResult }, targetMode);
       setNotice(null); setComparison(null);
       return true;
     } catch (error) {
-      dispatch({ type: 'execute', expression, valid: false, showResult });
+      dispatch({ type: 'execute', expression, valid: false, showResult }, targetMode);
       setNotice({ kind: 'error', text: error.message }); setComparison(null);
       return false;
     }
   }
-  function edit(expression) {
-    dispatch({ type: 'edit', expression });
+  function edit(expression, targetMode = activeMode) {
+    dispatch({ type: 'edit', expression }, targetMode);
     setNotice(null); setComparison(null);
   }
   function check() {
@@ -119,7 +149,7 @@ export function useWorkspace() {
   return {
     datasets, data, location, task, work, solved, notice, comparison, storageOk, stale,
     root: stale ? null : parsed.root, error: stale ? null : parsed.error,
-    navigate, execute, edit, check, hint, solution, action,
+    navigate, execute, edit, check, hint, solution, action, clearFeedback,
     nextExercise: () => location.exercise + 1 < data.exercises.length
       ? navigate(location.dataset, location.exercise + 1) : navigate((location.dataset + 1) % datasets.length, 0),
   };

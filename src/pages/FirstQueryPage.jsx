@@ -14,8 +14,11 @@ const [source, filter] = GUIDE_EXAMPLES[0].steps;
 const expected = run(filter.expression, data.relations);
 
 export function FirstQueryPage() {
-  const [work, dispatch] = useReducer(reduceSession, source.expression, createSession);
+  const [visualWork, dispatchVisual] = useReducer(reduceSession, source.expression, createSession);
+  const [codeWork, dispatchCode] = useReducer(reduceSession, source.expression, createSession);
   const [mode, setMode] = useState('visual');
+  const work = mode === 'code' ? codeWork : visualWork;
+  const dispatch = mode === 'code' ? dispatchCode : dispatchVisual;
   const stale = work.expression !== work.executed;
   const { root, error } = useMemo(() => {
     try { return { root: run(work.executed, data.relations), error: null }; }
@@ -33,7 +36,6 @@ export function FirstQueryPage() {
   }
 
   function switchMode(next) {
-    if (next === 'visual' && (stale || error) && !execute(work.expression, false)) return;
     setMode(next);
   }
 

@@ -221,7 +221,7 @@ export function PlaygroundQuery({ tables, queries, work, mode, root, stale, erro
 
     {names.length > 0 && <div class="playground-toolbar">
       <QueryControls mode={mode} onModeChange={onModeChange} onUndo={onUndo} onRedo={onRedo} work={work} stale={stale}>
-        <Button variant="primary" icon="play" onClick={onExecute}>Ejecutar</Button>
+        <Button variant="primary" icon="play" onClick={onExecute} disabled={!work.expression.trim()}>Ejecutar</Button>
       </QueryControls>
     </div>}
 
@@ -241,7 +241,7 @@ export function PlaygroundQuery({ tables, queries, work, mode, root, stale, erro
           onApply={onApply}
         />
       </div>
-      <QueryStatusBar stale={stale} error={error} resultVisible={work.resultVisible} root={root} isExercise={false} showShortcut={mode === 'code'}/>
+      <QueryStatusBar stale={stale} error={error} empty={!work.expression.trim()} resultVisible={work.resultVisible} root={root} isExercise={false} showShortcut={mode === 'code'}/>
     </> : <div
       id="playground-query-panel"
       role="tabpanel"

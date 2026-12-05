@@ -29,7 +29,7 @@ export function LabQueryPanel({ workspace: w, mode, mobileView, editorFocusReque
     <QueryControls mode={mode} onModeChange={onModeChange} onUndo={() => w.action('undo')} onRedo={() => w.action('redo')} work={w.work} stale={w.stale}/>
     <QueryWorkspaceBody
       mode={mode}
-      instanceKey={w.location ? `${w.location.dataset}:${w.location.exercise}` : 'intro'}
+      instanceKey={`${w.location ? `${w.location.dataset}:${w.location.exercise}` : 'intro'}:${mode}`}
       expression={w.work.expression}
       tables={w.data.relations}
       root={w.root}
@@ -42,7 +42,7 @@ export function LabQueryPanel({ workspace: w, mode, mobileView, editorFocusReque
       onApply={expression => w.execute(expression, false)}
       onShowEditor={onShowEditor}
     />
-    <QueryStatusBar id="status" stale={w.stale} error={w.error} resultVisible={w.work.resultVisible} root={w.root} isExercise={!!w.task} showShortcut={mode === 'code'}/>
+    <QueryStatusBar id="status" stale={w.stale} error={w.error} empty={!w.work.expression.trim()} resultVisible={w.work.resultVisible} root={w.root} isExercise={!!w.task}/>
   </section>;
 }
 
