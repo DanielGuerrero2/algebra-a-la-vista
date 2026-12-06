@@ -107,7 +107,7 @@
           "numCasa": 3001,
           "calle": "Rosas",
           "numero": 145,
-          "colonea": "Jaurez",
+          "colonea": "Juarez",
           "ciudad": "Juarez",
           "precio": 450000
         }
@@ -176,7 +176,7 @@
       },
       {
         "title": "7 Cambio del teléfono de Pedro",
-        "expression": "(Clientes - (sigma nombre = 'Pedro' (Clientes)))union{  numCliente:number, nombre:string, apellido:string, direccion:string, telefono:number,  poblacion:string  16, 'Pedro', 'Gonzalez', 'San Martin 1065', 555688722, 'Cuhautemoc'}",
+        "expression": "(Clientes - (sigma nombre = 'Pedro' (Clientes)))union{  numCliente:number, nombre:string, apellido:string, direccion:string, telefono:number,  poblacion:string  16, 'Pedro', 'Gonzalez', 'San Martin 1065', 555688722, 'Cuauhtemoc'}",
         "description": "Se conserva la información del único Pedro registrado y se sustituye su teléfono por 555688722."
       }
     ],
@@ -192,7 +192,7 @@
         },
         {
           "numCliente": 12,
-          "nombre": "Francico",
+          "nombre": "Francisco",
           "apellido": "Rodriguez",
           "direccion": "F. Libertadores 236",
           "telefono": 6142469873,
@@ -212,7 +212,7 @@
           "apellido": "Gonzalez",
           "direccion": "San Martin 1065",
           "telefono": 6368946217,
-          "poblacion": "Cuhautemoc"
+          "poblacion": "Cuauhtemoc"
         }
       ],
       "Productos": [
@@ -238,7 +238,7 @@
         },
         {
           "codProducto": 157,
-          "descripcion": "Calentor Espa¤o",
+          "descripcion": "Calentador 20 g",
           "precio": 2530
         }
       ],
@@ -433,51 +433,257 @@
     "title": "Servicios de vehículos",
     "relations": {
       "Mecanicos": [
-        { "ciMecanico": 486, "nombreMecanico": "Juan", "cargo": "Llantas" },
-        { "ciMecanico": 399, "nombreMecanico": "Pedro", "cargo": "Motor" },
-        { "ciMecanico": 125, "nombreMecanico": "Federico", "cargo": "Gerente" }
+        {
+          "ciMecanico": 486,
+          "nombreMecanico": "Juan",
+          "cargo": "Llantas"
+        },
+        {
+          "ciMecanico": 399,
+          "nombreMecanico": "Pedro",
+          "cargo": "Motor"
+        },
+        {
+          "ciMecanico": 125,
+          "nombreMecanico": "Federico",
+          "cargo": "Gerente"
+        }
       ],
       "Vehiculos": [
-        { "placaVehiculo": 55667, "descripcionVehiuculo": "Rojo", "marca": "Toyota", "modelo": "Mustang" },
-        { "placaVehiculo": 15554, "descripcionVehiuculo": "Verde", "marca": "Chevrolet", "modelo": "Nova" },
-        { "placaVehiculo": 16653, "descripcionVehiuculo": "Negro", "marca": "Chevrolet", "modelo": "Spark" },
-        { "placaVehiculo": 16654, "descripcionVehiuculo": "Blanco", "marca": "Chevrolet", "modelo": "Aveo" },
-        { "placaVehiculo": 14456, "descripcionVehiuculo": "Azul", "marca": "Mitsubishi", "modelo": "Lancer" }
+        {
+          "placaVehiculo": 55667,
+          "descripcionVehiuculo": "Rojo",
+          "marca": "Toyota",
+          "modelo": "Mustang"
+        },
+        {
+          "placaVehiculo": 15554,
+          "descripcionVehiuculo": "Verde",
+          "marca": "Chevrolet",
+          "modelo": "Nova"
+        },
+        {
+          "placaVehiculo": 16653,
+          "descripcionVehiuculo": "Negro",
+          "marca": "Chevrolet",
+          "modelo": "Spark"
+        },
+        {
+          "placaVehiculo": 16654,
+          "descripcionVehiuculo": "Blanco",
+          "marca": "Chevrolet",
+          "modelo": "Aveo"
+        },
+        {
+          "placaVehiculo": 14456,
+          "descripcionVehiuculo": "Azul",
+          "marca": "Mitsubishi",
+          "modelo": "Lancer"
+        }
       ],
       "Servicios": [
-        { "codigoServicio": 1, "nombreServicio": "Cauchos", "tipo": "Cambio", "precio": 150 },
-        { "codigoServicio": 2, "nombreServicio": "Motor", "tipo": "Cambio de Aceite", "precio": 90 },
-        { "codigoServicio": 3, "nombreServicio": "Motor", "tipo": "Reparacion", "precio": 250 },
-        { "codigoServicio": 4, "nombreServicio": "Mantenimiento", "tipo": "Limpieza", "precio": 60 },
-        { "codigoServicio": 5, "nombreServicio": "Latoneria", "tipo": "Externo", "precio": 200 },
-        { "codigoServicio": 6, "nombreServicio": "Pintura", "tipo": "Externo", "precio": 185 }
+        {
+          "codigoServicio": 1,
+          "nombreServicio": "Cauchos",
+          "tipo": "Cambio",
+          "precio": 150
+        },
+        {
+          "codigoServicio": 2,
+          "nombreServicio": "Motor",
+          "tipo": "Cambio de Aceite",
+          "precio": 90
+        },
+        {
+          "codigoServicio": 3,
+          "nombreServicio": "Motor",
+          "tipo": "Reparacion",
+          "precio": 250
+        },
+        {
+          "codigoServicio": 4,
+          "nombreServicio": "Mantenimiento",
+          "tipo": "Limpieza",
+          "precio": 60
+        },
+        {
+          "codigoServicio": 5,
+          "nombreServicio": "Latoneria",
+          "tipo": "Externo",
+          "precio": 200
+        },
+        {
+          "codigoServicio": 6,
+          "nombreServicio": "Pintura",
+          "tipo": "Externo",
+          "precio": 185
+        }
       ],
       "Reparaciones": [
-        { "idReparacion": 10, "placaVehiculo": 15554, "ciMecanico": 399, "codigoServicio": 1, "fecha_rep": "2016-02-16", "horas_tra": 6 },
-        { "idReparacion": 20, "placaVehiculo": 15554, "ciMecanico": 399, "codigoServicio": 2, "fecha_rep": "2016-02-17", "horas_tra": 5 },
-        { "idReparacion": 30, "placaVehiculo": 15554, "ciMecanico": 399, "codigoServicio": 3, "fecha_rep": "2016-02-18", "horas_tra": 7 },
-        { "idReparacion": 40, "placaVehiculo": 15554, "ciMecanico": 399, "codigoServicio": 4, "fecha_rep": "2016-02-19", "horas_tra": 3 },
-        { "idReparacion": 50, "placaVehiculo": 15554, "ciMecanico": 399, "codigoServicio": 5, "fecha_rep": "2016-02-20", "horas_tra": 8 },
-        { "idReparacion": 60, "placaVehiculo": 15554, "ciMecanico": 399, "codigoServicio": 6, "fecha_rep": "2016-02-21", "horas_tra": 5 },
-        { "idReparacion": 70, "placaVehiculo": 16653, "ciMecanico": 486, "codigoServicio": 1, "fecha_rep": "2013-03-05", "horas_tra": 6 },
-        { "idReparacion": 80, "placaVehiculo": 16653, "ciMecanico": 486, "codigoServicio": 2, "fecha_rep": "2014-03-05", "horas_tra": 5 },
-        { "idReparacion": 90, "placaVehiculo": 16653, "ciMecanico": 486, "codigoServicio": 3, "fecha_rep": "2015-03-05", "horas_tra": 4 },
-        { "idReparacion": 100, "placaVehiculo": 16653, "ciMecanico": 486, "codigoServicio": 4, "fecha_rep": "2016-03-05", "horas_tra": 8 },
-        { "idReparacion": 110, "placaVehiculo": 16653, "ciMecanico": 486, "codigoServicio": 5, "fecha_rep": "2013-03-06", "horas_tra": 7 },
-        { "idReparacion": 120, "placaVehiculo": 16653, "ciMecanico": 486, "codigoServicio": 6, "fecha_rep": "2013-03-07", "horas_tra": 6 },
-        { "idReparacion": 130, "placaVehiculo": 16654, "ciMecanico": 486, "codigoServicio": 5, "fecha_rep": "2013-03-08", "horas_tra": 5 },
-        { "idReparacion": 140, "placaVehiculo": 55667, "ciMecanico": 125, "codigoServicio": 5, "fecha_rep": "2015-02-09", "horas_tra": 6 },
-        { "idReparacion": 150, "placaVehiculo": 55667, "ciMecanico": 125, "codigoServicio": 6, "fecha_rep": "2015-02-10", "horas_tra": 6 },
-        { "idReparacion": 160, "placaVehiculo": 14456, "ciMecanico": 125, "codigoServicio": 5, "fecha_rep": "2016-02-09", "horas_tra": 6 },
-        { "idReparacion": 170, "placaVehiculo": 14456, "ciMecanico": 125, "codigoServicio": 6, "fecha_rep": "2016-02-10", "horas_tra": 6 }
+        {
+          "idReparacion": 10,
+          "placaVehiculo": 15554,
+          "ciMecanico": 399,
+          "codigoServicio": 1,
+          "fecha_rep": "2016-02-16",
+          "horas_tra": 6
+        },
+        {
+          "idReparacion": 20,
+          "placaVehiculo": 15554,
+          "ciMecanico": 399,
+          "codigoServicio": 2,
+          "fecha_rep": "2016-02-17",
+          "horas_tra": 5
+        },
+        {
+          "idReparacion": 30,
+          "placaVehiculo": 15554,
+          "ciMecanico": 399,
+          "codigoServicio": 3,
+          "fecha_rep": "2016-02-18",
+          "horas_tra": 7
+        },
+        {
+          "idReparacion": 40,
+          "placaVehiculo": 15554,
+          "ciMecanico": 399,
+          "codigoServicio": 4,
+          "fecha_rep": "2016-02-19",
+          "horas_tra": 3
+        },
+        {
+          "idReparacion": 50,
+          "placaVehiculo": 15554,
+          "ciMecanico": 399,
+          "codigoServicio": 5,
+          "fecha_rep": "2016-02-20",
+          "horas_tra": 8
+        },
+        {
+          "idReparacion": 60,
+          "placaVehiculo": 15554,
+          "ciMecanico": 399,
+          "codigoServicio": 6,
+          "fecha_rep": "2016-02-21",
+          "horas_tra": 5
+        },
+        {
+          "idReparacion": 70,
+          "placaVehiculo": 16653,
+          "ciMecanico": 486,
+          "codigoServicio": 1,
+          "fecha_rep": "2013-03-05",
+          "horas_tra": 6
+        },
+        {
+          "idReparacion": 80,
+          "placaVehiculo": 16653,
+          "ciMecanico": 486,
+          "codigoServicio": 2,
+          "fecha_rep": "2014-03-05",
+          "horas_tra": 5
+        },
+        {
+          "idReparacion": 90,
+          "placaVehiculo": 16653,
+          "ciMecanico": 486,
+          "codigoServicio": 3,
+          "fecha_rep": "2015-03-05",
+          "horas_tra": 4
+        },
+        {
+          "idReparacion": 100,
+          "placaVehiculo": 16653,
+          "ciMecanico": 486,
+          "codigoServicio": 4,
+          "fecha_rep": "2016-03-05",
+          "horas_tra": 8
+        },
+        {
+          "idReparacion": 110,
+          "placaVehiculo": 16653,
+          "ciMecanico": 486,
+          "codigoServicio": 5,
+          "fecha_rep": "2013-03-06",
+          "horas_tra": 7
+        },
+        {
+          "idReparacion": 120,
+          "placaVehiculo": 16653,
+          "ciMecanico": 486,
+          "codigoServicio": 6,
+          "fecha_rep": "2013-03-07",
+          "horas_tra": 6
+        },
+        {
+          "idReparacion": 130,
+          "placaVehiculo": 16654,
+          "ciMecanico": 486,
+          "codigoServicio": 5,
+          "fecha_rep": "2013-03-08",
+          "horas_tra": 5
+        },
+        {
+          "idReparacion": 140,
+          "placaVehiculo": 55667,
+          "ciMecanico": 125,
+          "codigoServicio": 5,
+          "fecha_rep": "2015-02-09",
+          "horas_tra": 6
+        },
+        {
+          "idReparacion": 150,
+          "placaVehiculo": 55667,
+          "ciMecanico": 125,
+          "codigoServicio": 6,
+          "fecha_rep": "2015-02-10",
+          "horas_tra": 6
+        },
+        {
+          "idReparacion": 160,
+          "placaVehiculo": 14456,
+          "ciMecanico": 125,
+          "codigoServicio": 5,
+          "fecha_rep": "2016-02-09",
+          "horas_tra": 6
+        },
+        {
+          "idReparacion": 170,
+          "placaVehiculo": 14456,
+          "ciMecanico": 125,
+          "codigoServicio": 6,
+          "fecha_rep": "2016-02-10",
+          "horas_tra": 6
+        }
       ]
     },
     "exercises": [
-      { "title": "1 Chevrolet reparados en marzo de 2013", "expression": "pi placaVehiculo, descripcionVehiuculo, marca, modelo (sigma marca = 'Chevrolet' and fecha_rep >= '2013-03-01' and fecha_rep < '2013-04-01' (Vehiculos join Reparaciones))", "description": "Filtra marzo completo mediante un intervalo de fechas; proyecta las columnas del vehículo para eliminar reparaciones repetidas." },
-      { "title": "2 Vehículos que recibieron todos los servicios", "expression": "pi placaVehiculo, descripcionVehiuculo, marca, modelo (Vehiculos join ((pi placaVehiculo, codigoServicio (Reparaciones)) divide (pi codigoServicio (Servicios))))", "description": "La división compara cada placa con todos los códigos del catálogo de servicios. Cada ejercicio parte de la base original." },
-      { "title": "3 Reparaciones realizadas por Federico", "expression": "pi idReparacion, placaVehiculo, modelo, nombreServicio, fecha_rep, horas_tra (sigma nombreMecanico = 'Federico' (Mecanicos join Reparaciones join Vehiculos join Servicios))", "description": "Relaciona mecánicos, reparaciones, vehículos y servicios antes de filtrar a Federico." },
-      { "title": "4 Servicios y duración del vehículo 15554", "expression": "pi placaVehiculo, nombreServicio, tipo, horas_tra (sigma placaVehiculo = 15554 (Reparaciones join Servicios))", "description": "La columna tipo distingue los dos servicios con nombre Motor; horas_tra expresa la duración." },
-      { "title": "5 Servicios de pintura y color del vehículo", "expression": "pi idReparacion, placaVehiculo, modelo, descripcionVehiuculo, fecha_rep (sigma nombreServicio = 'Pintura' (Reparaciones join Servicios join Vehiculos))", "description": "descripcionVehiuculo contiene el color y conserva la escritura de la tabla original." }
+      {
+        "title": "1 Chevrolet reparados en marzo de 2013",
+        "expression": "pi placaVehiculo, descripcionVehiuculo, marca, modelo (sigma marca = 'Chevrolet' and fecha_rep >= '2013-03-01' and fecha_rep < '2013-04-01' (Vehiculos join Reparaciones))",
+        "description": "Filtra marzo completo mediante un intervalo de fechas; proyecta las columnas del vehículo para eliminar reparaciones repetidas."
+      },
+      {
+        "title": "2 Vehículos que recibieron todos los servicios",
+        "expression": "pi placaVehiculo, descripcionVehiuculo, marca, modelo (Vehiculos join ((pi placaVehiculo, codigoServicio (Reparaciones)) divide (pi codigoServicio (Servicios))))",
+        "description": "La división compara cada placa con todos los códigos del catálogo de servicios. Cada ejercicio parte de la base original."
+      },
+      {
+        "title": "3 Reparaciones realizadas por Federico",
+        "expression": "pi idReparacion, placaVehiculo, modelo, nombreServicio, fecha_rep, horas_tra (sigma nombreMecanico = 'Federico' (Mecanicos join Reparaciones join Vehiculos join Servicios))",
+        "description": "Relaciona mecánicos, reparaciones, vehículos y servicios antes de filtrar a Federico."
+      },
+      {
+        "title": "4 Servicios y duración del vehículo 15554",
+        "expression": "pi placaVehiculo, nombreServicio, tipo, horas_tra (sigma placaVehiculo = 15554 (Reparaciones join Servicios))",
+        "description": "La columna tipo distingue los dos servicios con nombre Motor; horas_tra expresa la duración."
+      },
+      {
+        "title": "5 Servicios de pintura y color del vehículo",
+        "expression": "pi idReparacion, placaVehiculo, modelo, descripcionVehiuculo, fecha_rep (sigma nombreServicio = 'Pintura' (Reparaciones join Servicios join Vehiculos))",
+        "description": "descripcionVehiuculo contiene el color y conserva la escritura de la tabla original."
+      }
     ]
   },
   {
@@ -554,7 +760,7 @@
         },
         {
           "cveResponsable": 5,
-          "nomResp": "Vaslentil Eliozalde",
+          "nomResp": "Valentin Elizalde",
           "edadResp": 29,
           "telefono": 6397854621
         },

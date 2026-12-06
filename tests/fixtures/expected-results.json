@@ -129,7 +129,7 @@
             "numCasa": 3001,
             "calle": "Rosas",
             "numero": 145,
-            "colonea": "Jaurez",
+            "colonea": "Juarez",
             "ciudad": "Juarez",
             "precio": 450000
           }
@@ -219,7 +219,7 @@
           },
           {
             "numCliente": 12,
-            "nombre": "Francico",
+            "nombre": "Francisco",
             "apellido": "Rodriguez",
             "direccion": "F. Libertadores 236",
             "telefono": 6142469873,
@@ -239,7 +239,7 @@
             "apellido": "Gonzalez",
             "direccion": "San Martin 1065",
             "telefono": 6368946217,
-            "poblacion": "Cuhautemoc"
+            "poblacion": "Cuauhtemoc"
           },
           {
             "numCliente": 18,
@@ -280,7 +280,7 @@
           },
           {
             "codProducto": 157,
-            "descripcion": "Calentor Espa¤o",
+            "descripcion": "Calentador 20 g",
             "precio": 2530
           },
           {
@@ -488,7 +488,7 @@
           },
           {
             "numCliente": 12,
-            "nombre": "Francico",
+            "nombre": "Francisco",
             "apellido": "Rodriguez",
             "direccion": "F. Libertadores 236",
             "telefono": 6142469873,
@@ -508,7 +508,7 @@
             "apellido": "Gonzalez",
             "direccion": "San Martin 1065",
             "telefono": 555688722,
-            "poblacion": "Cuhautemoc"
+            "poblacion": "Cuauhtemoc"
           }
         ]
       }
@@ -871,7 +871,7 @@
           },
           {
             "cveResponsable": 5,
-            "nomResp": "Vaslentil Eliozalde",
+            "nomResp": "Valentin Elizalde",
             "edadResp": 29,
             "telefono": 6397854621
           },
