@@ -208,15 +208,15 @@ export function PlaygroundQuery({ tables, queries, work, mode, root, stale, erro
     <div class="playground-tab-strip">
       <span class="playground-strip-label" aria-hidden="true">3 · CONSULTAS</span>
       <div class="playground-query-title" role="tablist" aria-label="Consultas" onKeyDown={navigateTabs}>
-        {queries.tabs.map(tab => <div class={`playground-tab ${tab.id === queries.activeId ? 'is-active' : ''}`} key={tab.id}>
+        {queries.tabs.map(tab => <div role="presentation" class={`playground-tab ${tab.id === queries.activeId ? 'is-active' : ''}`} key={tab.id}>
           <button type="button" role="tab" id={`playground-tab-${tab.id}`} aria-selected={tab.id === queries.activeId} aria-controls="playground-query-panel" tabIndex={tab.id === queries.activeId ? 0 : -1} onClick={() => onSelectQuery(tab.id)}>
             <span>Consulta {tab.id}</span>
             <small>{tab.work.source || 'Sin tabla'}</small>
           </button>
           {queries.tabs.length > 1 && <button type="button" class="playground-tab-close" aria-label={`Cerrar consulta ${tab.id}`} title={`Cerrar consulta ${tab.id}`} onClick={() => onCloseQuery(tab.id)}><Icon name="close" size={12}/></button>}
         </div>)}
-        <button type="button" class="playground-add-query" onClick={onAddQuery}><Icon name="plus" size={14}/><span>Nueva</span></button>
       </div>
+      <button type="button" class="playground-add-query" onClick={onAddQuery}><Icon name="plus" size={14}/><span>Nueva</span></button>
     </div>
 
     {names.length > 0 && <div class="playground-toolbar">
