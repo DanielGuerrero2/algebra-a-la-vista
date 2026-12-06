@@ -36,7 +36,7 @@
   --color-paper-warm: #faf9f2;
   --color-gold: #c99a3a;
   --color-gold-line: #dec46c;
-  --color-gold-ink: #7c580f;
+  --color-gold-ink: #6e4d0b;
   --color-danger: #b91c1c;
   --color-danger-ink: #991b1b;
   --color-danger-soft: #fef2f2;
@@ -92,14 +92,14 @@
   --color-paper-warm: #133126;
   --color-mist: #122f24;
   --color-highlight: #f5d77a;
-  --color-highlight-soft: #2e2915;
-  --color-gold: #e5be58;
-  --color-gold-line: #6d5824;
-  --color-gold-ink: #fae5a2;
+  --color-highlight-soft: #332a12;
+  --color-gold: #f0c95c;
+  --color-gold-line: #8f722a;
+  --color-gold-ink: #fdf0bf;
   --color-danger: #f87171;
-  --color-danger-ink: #fecaca;
-  --color-danger-soft: #2d1619;
-  --color-danger-line: #6b2931;
+  --color-danger-ink: #ffd6d6;
+  --color-danger-soft: #34171c;
+  --color-danger-line: #8b333d;
   --background: #0f2920;
   --foreground: #eaf6ee;
   --card: #0f2920;
@@ -153,7 +153,7 @@
   button:disabled { @apply cursor-not-allowed opacity-40; }
   :focus-visible { outline: 2.5px solid var(--color-gold); outline-offset: 3px; }
   button, input, select, textarea { font: inherit; }
-  ::selection { background: var(--color-highlight); color: var(--color-ink); }
+  ::selection { background: var(--color-highlight); color: #0e2f24; }
   kbd {
     display: inline-block;
     padding: 1px 6px;
@@ -427,18 +427,24 @@
   animation: notice-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .workspace-notice svg { flex-shrink: 0; margin-top: 2px; color: var(--color-brand); }
+.workspace-notice[data-kind='success'] {
+  border-color: var(--color-line-strong);
+  border-left-color: var(--color-brand);
+  background: var(--color-soft);
+  color: var(--color-ink);
+}
 .workspace-notice[data-kind='error'] {
   border-color: var(--color-danger-line);
   border-left-color: var(--color-danger);
   background: var(--color-danger-soft);
-  color: #821f1a;
+  color: var(--color-danger-ink);
 }
 .workspace-notice[data-kind='error'] svg { color: var(--color-danger); }
 .workspace-notice[data-kind='warning'] {
-  border-color: #e5cd84;
+  border-color: var(--color-gold-line);
   border-left-color: var(--color-gold);
   background: var(--color-highlight-soft);
-  color: #63460e;
+  color: var(--color-gold-ink);
 }
 .workspace-notice[data-kind='warning'] svg { color: var(--color-gold); }
 
@@ -608,7 +614,7 @@
   background: var(--color-brand);
 }
 .workspace-status-dot.is-stale {
-  background: #d97706;
+  background: var(--color-gold);
   animation: stale-pulse 2.2s ease-in-out infinite;
 }
 .workspace-status-dot.is-error { background: var(--color-danger); }
@@ -729,7 +735,7 @@
   color: var(--color-muted);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.relation-item-remove:hover { background: #d5e8d9; color: var(--color-ink); }
+.relation-item-remove:hover { background: var(--color-soft-strong); color: var(--color-ink); }
 .relation-item-schema {
   display: flex;
   flex-wrap: wrap;
@@ -1290,9 +1296,9 @@
   white-space: nowrap;
 }
 .guide-step-delta.is-changed {
-  border-color: #e4cf8b;
+  border-color: var(--color-gold-line);
   background: var(--color-highlight-soft);
-  color: #7a5710;
+  color: var(--color-gold-ink);
 }
 .visual-guide .guide-step-copy h3 {
   font-size: 19px;
@@ -1310,7 +1316,7 @@
   position: relative;
   margin-top: 15px;
   padding: 13px 16px 14px;
-  border: 1px solid #d4e4d9;
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   background: linear-gradient(180deg, var(--color-mist) 0%, var(--color-mist) 100%);
 }
@@ -1339,7 +1345,7 @@
   display: block;
   margin-top: 14px;
   padding: 13px 16px;
-  border: 1px solid #d4e4d9;
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   background: var(--color-mist);
   font: 14px/1.8 var(--font-mono);
@@ -1406,7 +1412,7 @@
   max-width: 100%;
   overflow-wrap: anywhere;
   padding: 2px 9px;
-  border: 1px solid #b5d5bf;
+  border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-pill);
   background: var(--color-paper);
   color: var(--color-brand);
@@ -1566,7 +1572,7 @@
 .guide-tracer-chips button[aria-pressed='true'] {
   border-color: var(--color-gold);
   background: var(--color-highlight-soft);
-  color: #5b3f08;
+  color: var(--color-gold-ink);
   box-shadow: var(--shadow-xs);
 }
 .guide-tracer-mark {

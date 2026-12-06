@@ -246,8 +246,8 @@
   height: 22px;
   border-radius: 50%;
   background: var(--color-highlight-soft);
-  border: 1px solid #dcc26a;
-  color: var(--color-ink);
+  border: 1px solid var(--color-gold-line);
+  color: var(--color-gold-ink);
   font: 700 11px var(--font-mono);
 }
 .query-chain-hint { display: none; }
@@ -606,13 +606,13 @@
   color: var(--color-gold-ink);
 }
 .builder-step-status.is-invalid {
-  border-color: #fecaca;
+  border-color: var(--color-danger-line);
   border-left-color: var(--color-danger);
   background: var(--color-danger-soft);
   color: var(--color-danger-ink);
 }
 .builder-step-status.is-ready {
-  border-color: #b4d4be;
+  border-color: var(--color-line-strong);
   border-left-color: var(--color-brand);
   background: var(--color-soft);
   color: var(--color-brand);
@@ -1150,7 +1150,7 @@
   border-radius: 50%;
   background: var(--color-highlight);
   border: 1px solid var(--color-gold-line);
-  color: var(--color-ink);
+  color: #0e2f24;
   font: 700 11px var(--font-mono);
 }
 .first-query-steps code {

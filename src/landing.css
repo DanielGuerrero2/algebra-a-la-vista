@@ -450,7 +450,7 @@
     animation: none;
   }
   .hero-filter-rows li { --row-on: 1; }
-  .hero-filter-count { background: var(--color-highlight); color: var(--color-ink); }
+  .hero-filter-count { background: var(--color-highlight); color: #0e2f24; }
   .landing-demo .result-fade tbody tr { animation: none; }
 }
 

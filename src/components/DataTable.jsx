@@ -12,15 +12,15 @@ const COLUMN_HEADER_TONES = {
   missing: 'bg-highlight-soft text-gold-ink',
   focus: 'bg-highlight-soft text-gold-ink',
   kept: 'bg-soft text-brand',
-  removed: 'bg-canvas/90 text-muted/65',
+  removed: 'bg-canvas/90 text-muted/80',
 };
 
 const COLUMN_BADGE_TONES = {
   extra: 'bg-danger-soft text-danger-ink border border-danger-line',
   missing: 'bg-highlight-soft text-gold-ink border border-gold-line',
-  focus: 'bg-highlight/35 text-gold-ink',
+  focus: 'bg-highlight/20 text-gold-ink border border-gold-line',
   kept: 'bg-brand/15 text-brand',
-  removed: 'bg-line/45 text-muted/85',
+  removed: 'bg-line/45 text-muted/90',
 };
 
 const COLUMN_CELL_TONES = {
@@ -28,17 +28,17 @@ const COLUMN_CELL_TONES = {
   missing: 'bg-highlight-soft/60',
   focus: 'bg-highlight-soft/75 font-medium text-ink',
   kept: 'bg-soft/55',
-  removed: 'bg-canvas/55 text-muted/45',
+  removed: 'bg-canvas/55 text-muted/70',
 };
 
 const ROW_TONES = {
   extra: 'bg-danger-soft/75 hover:bg-danger-soft',
   missing: 'bg-highlight-soft/80 hover:bg-highlight-soft',
   kept: 'bg-soft/70 hover:bg-soft',
-  removed: 'bg-canvas/50 text-muted/55 hover:bg-canvas/85',
+  removed: 'bg-canvas/50 text-muted/75 hover:bg-canvas/85',
   accent: 'bg-highlight-soft/75 hover:bg-highlight-soft',
   focus: 'bg-highlight-soft shadow-[inset_3px_0_0_var(--color-gold)] hover:bg-highlight-soft/90',
-  muted: 'opacity-45 hover:opacity-80',
+  muted: 'opacity-55 hover:opacity-85',
 };
 
 const STATUS_BADGE_TONES = {

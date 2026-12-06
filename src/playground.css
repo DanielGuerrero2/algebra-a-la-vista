@@ -109,8 +109,8 @@
   color: var(--color-muted);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.playground-project-actions button:hover { background: #d6e8d9; color: var(--color-ink); }
-.playground-project-actions button:disabled { color: #a4b4a5; cursor: not-allowed; }
+.playground-project-actions button:hover { background: var(--color-soft-strong); color: var(--color-ink); }
+.playground-project-actions button:disabled { color: var(--color-muted); opacity: 0.45; cursor: not-allowed; }
 .playground-project-form { display: grid; gap: 8px; }
 .playground-project-form label {
   color: var(--color-muted);
@@ -118,7 +118,7 @@
   font-weight: 700;
 }
 .playground-project-form input { font-weight: 500; }
-.playground-project-form input[aria-invalid='true'] { border-color: #b42318; }
+.playground-project-form input[aria-invalid='true'] { border-color: var(--color-danger); }
 .playground-project-form p { color: var(--color-danger-ink); font-size: 11px; }
 .playground-project-form-actions { justify-content: flex-end; gap: 6px; }
 .playground-project-form-actions button {
@@ -133,7 +133,7 @@
   background: var(--primary);
   color: var(--primary-foreground);
 }
-.playground-project-form-actions button:hover { background: #d6e8d9; }
+.playground-project-form-actions button:hover { background: var(--color-soft-strong); }
 .playground-project-form-actions button:last-child:hover { background: var(--color-brand-strong); }
 
 .playground-tables {
@@ -249,7 +249,7 @@
   color: var(--color-muted);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.playground-table-remove:hover { background: #d5e8d9; color: var(--color-ink); }
+.playground-table-remove:hover { background: var(--color-soft-strong); color: var(--color-ink); }
 
 .playground-table-schema {
   display: flex;
@@ -527,7 +527,7 @@
   border-radius: 50%;
   background: var(--color-brand);
 }
-.playground-status-dot.is-stale { background: #d97706; }
+.playground-status-dot.is-stale { background: var(--color-gold); }
 .playground-status-dot.is-error { background: var(--color-danger); }
 .playground-status-shortcut {
   margin-left: auto;

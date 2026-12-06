@@ -159,14 +159,14 @@ export function Inspector({ root, stale, error, comparison, explanation, pending
         </div>
       </div>
       {!comparison && stepNavigator}
-      {diff && !diff.correct && <div class="flex flex-wrap items-center gap-2 border-t border-line bg-highlight-soft/75 px-5 py-2.5 text-[11px]" role="status" aria-label="Resumen de diferencias">
+      {diff && !diff.correct && <div class="flex flex-wrap items-center gap-2 border-t border-line bg-paper-warm px-5 py-2.5 text-[11px]" role="status" aria-label="Resumen de diferencias">
         <span class="font-semibold text-ink">Diferencias:</span>
         {!diff.columnsMatch ? <>
-          {diff.missingColumns.length > 0 && <span class="rounded-full border border-amber-300/70 bg-amber-100/90 px-2.5 py-0.5 font-medium text-amber-900">Faltan columnas: <span class="font-mono">{diff.missingColumns.join(', ')}</span></span>}
-          {diff.extraColumns.length > 0 && <span class="rounded-full border border-rose-200 bg-rose-100/90 px-2.5 py-0.5 font-medium text-rose-800">Sobran columnas: <span class="font-mono">{diff.extraColumns.join(', ')}</span></span>}
+          {diff.missingColumns.length > 0 && <span class="rounded-full border border-gold-line bg-highlight-soft px-2.5 py-0.5 font-medium text-gold-ink">Faltan columnas: <span class="font-mono">{diff.missingColumns.join(', ')}</span></span>}
+          {diff.extraColumns.length > 0 && <span class="rounded-full border border-danger-line bg-danger-soft px-2.5 py-0.5 font-medium text-danger-ink">Sobran columnas: <span class="font-mono">{diff.extraColumns.join(', ')}</span></span>}
         </> : <>
-          {diff.extraCount > 0 && <span class="rounded-full border border-rose-200 bg-rose-100/90 px-2.5 py-0.5 font-medium text-rose-800">Sobran {diff.extraCount} {diff.extraCount === 1 ? 'fila' : 'filas'}</span>}
-          {diff.missingCount > 0 && <span class="rounded-full border border-amber-300/70 bg-amber-100/90 px-2.5 py-0.5 font-medium text-amber-900">Faltan {diff.missingCount} {diff.missingCount === 1 ? 'fila' : 'filas'}</span>}
+          {diff.extraCount > 0 && <span class="rounded-full border border-danger-line bg-danger-soft px-2.5 py-0.5 font-medium text-danger-ink">Sobran {diff.extraCount} {diff.extraCount === 1 ? 'fila' : 'filas'}</span>}
+          {diff.missingCount > 0 && <span class="rounded-full border border-gold-line bg-highlight-soft px-2.5 py-0.5 font-medium text-gold-ink">Faltan {diff.missingCount} {diff.missingCount === 1 ? 'fila' : 'filas'}</span>}
         </>}
       </div>}
       {stepSummary}
