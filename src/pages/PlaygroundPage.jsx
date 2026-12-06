@@ -8,6 +8,8 @@ import { SiteHeader } from '../components/SiteHeader.jsx';
 import { Icon } from '../components/ui.jsx';
 import datasets from '../data/datasets.json';
 import { PlaygroundProjects, PlaygroundTables, PlaygroundQuery, PlaygroundResults } from '../components/PlaygroundSections.jsx';
+import '../workspace.css';
+import '../playground.css';
 
 export function PlaygroundPage() {
   const fileInput = useRef(null);

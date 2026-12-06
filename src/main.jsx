@@ -1,11 +1,7 @@
 import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import { LabPage } from './pages/LabPage.jsx';
 import { LandingPage } from './pages/LandingPage.jsx';
-import { PlaygroundPage } from './pages/PlaygroundPage.jsx';
-import { FirstQueryPage } from './pages/FirstQueryPage.jsx';
 import './styles.css';
-import './landing.css';
 
 const destinations = {
   '': '#landing-main',
@@ -15,6 +11,35 @@ const destinations = {
   '#laboratorio': '#workspace',
   '#playground': '#playground-main',
 };
+
+const pageLoaders = {
+  '#primera-consulta': () => import('./pages/FirstQueryPage.jsx').then(m => m.FirstQueryPage),
+  '#laboratorio': () => import('./pages/LabPage.jsx').then(m => m.LabPage),
+  '#playground': () => import('./pages/PlaygroundPage.jsx').then(m => m.PlaygroundPage),
+};
+
+const loadedPages = {};
+
+function AsyncPage({ route }) {
+  const [Component, setComponent] = useState(() => loadedPages[route] || null);
+  useEffect(() => {
+    if (loadedPages[route]) {
+      setComponent(() => loadedPages[route]);
+      return;
+    }
+    let active = true;
+    setComponent(null);
+    pageLoaders[route]().then(Page => {
+      loadedPages[route] = Page;
+      if (active) setComponent(() => Page);
+    });
+    return () => { active = false; };
+  }, [route]);
+  if (!Component) {
+    return <main class="min-h-dvh grid place-items-center bg-canvas text-sm text-muted" aria-busy="true">Cargando espacio de trabajo…</main>;
+  }
+  return <Component/>;
+}
 
 function Site() {
   const [page, setPage] = useState(location.hash);
@@ -40,8 +65,8 @@ function Site() {
     if (location.hash === '#guia' || location.hash === '#operaciones') navigate();
     return () => window.removeEventListener('hashchange', navigate);
   }, []);
-  if (page === '#primera-consulta') return <FirstQueryPage/>;
-  return page === '#laboratorio' ? <LabPage/> : page === '#playground' ? <PlaygroundPage/> : <LandingPage/>;
+  if (Object.hasOwn(pageLoaders, page)) return <AsyncPage route={page}/>;
+  return <LandingPage/>;
 }
 
 render(<Site/>, document.getElementById('app'));

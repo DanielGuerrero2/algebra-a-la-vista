@@ -8,6 +8,7 @@ import { SiteHeader } from '../components/SiteHeader.jsx';
 import { LabQueryPanel } from '../components/LabSections.jsx';
 import { Inspector } from '../components/Inspector.jsx';
 import { PageBrief } from '../components/WorkspaceUI.jsx';
+import '../workspace.css';
 
 const data = datasets[0];
 const [source, filter] = GUIDE_EXAMPLES[0].steps;

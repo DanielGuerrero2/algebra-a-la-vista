@@ -1,6 +1,5 @@
 // Adapted from shadcn/ui's New York Button for this JavaScript/Preact project.
-import { forwardRef } from 'preact/compat';
-import { Slot } from '@radix-ui/react-slot';
+import { cloneElement, isValidElement } from 'preact';
 import { cva } from 'class-variance-authority';
 import { cn } from '../../lib/utils.js';
 
@@ -26,8 +25,13 @@ export const buttonVariants = cva(
   },
 );
 
-export const Button = forwardRef(({ className, variant, size, asChild = false, ...props }, ref) => {
-  const Component = asChild ? Slot : 'button';
-  return <Component ref={ref} className={cn(buttonVariants({ variant, size }), className)} {...props}/>;
-});
-Button.displayName = 'Button';
+export function Button({ className, variant, size, asChild = false, children, ...props }) {
+  const classes = cn(buttonVariants({ variant, size }), className);
+  if (asChild && isValidElement(children)) {
+    return cloneElement(children, {
+      ...props,
+      class: cn(classes, children.props.class, children.props.className),
+    });
+  }
+  return <button className={classes} {...props}>{children}</button>;
+}

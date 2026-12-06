@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'preact/hooks';
-import confetti from 'canvas-confetti';
 import { Button, Icon, Modal } from '../components/ui.jsx';
 import { useWorkspace } from '../hooks/useWorkspace.js';
 import { Sidebar } from '../components/Sidebar.jsx';
@@ -9,6 +8,7 @@ import { VisualGuide } from '../components/VisualGuide.jsx';
 import { WorkspaceNotice } from '../components/WorkspaceUI.jsx';
 import { SiteHeader } from '../components/SiteHeader.jsx';
 import { ExerciseBrief, LabQueryPanel, LabResultPanel } from '../components/LabSections.jsx';
+import '../workspace.css';
 
 export function LabPage() {
   const [mode, setMode] = useState('visual');
@@ -42,7 +42,11 @@ export function LabPage() {
   }
   function showResult() { if (w.execute()) showPanel('result'); }
   function checkExercise() {
-    if (w.check()) confetti({ particleCount: 110, spread: 85, startVelocity: 38, origin: { y: 0.3 }, colors: ['#156348', '#2d8662', '#f5d77a', '#c99a3a', '#c5e6d2', '#fffef9'], zIndex: 60, disableForReducedMotion: true });
+    if (w.check()) {
+      import('canvas-confetti').then(({ default: confetti }) => {
+        confetti({ particleCount: 110, spread: 85, startVelocity: 38, origin: { y: 0.3 }, colors: ['#156348', '#2d8662', '#f5d77a', '#c99a3a', '#c5e6d2', '#fffef9'], zIndex: 60, disableForReducedMotion: true });
+      });
+    }
     showPanel('result');
   }
   function source(name) { w.action('source', { source: name }); setModal(null); }
@@ -67,7 +71,7 @@ export function LabPage() {
             <LabQueryPanel workspace={w} mode={mode} mobileView={mobileView} editorFocusRequest={editorFocusRequest} onModeChange={switchMode} onShowResult={showResult} onShowEditor={() => setMode('code')}/>
             <LabResultPanel workspace={w} mobileView={mobileView} notice={checkNotice}/>
           </div>
-          <footer class="mt-5 flex flex-wrap items-center justify-between gap-3 pb-2 text-[11px] text-muted"><span class="flex items-center gap-1.5"><Icon name="check" size={12}/>{w.storageOk ? 'Trabajo guardado en este navegador' : 'Guardado no disponible; el trabajo se mantiene en esta sesión'}</span>{w.task && <Button variant="ghost" className="text-[11px]" onClick={w.nextExercise}>Siguiente ejercicio <Icon name="arrow" size={13}/></Button>}<p class="w-full pt-2 text-center text-[11px] text-muted/80">Semántica de conjuntos · Sin filas duplicadas · La base original no se modifica</p></footer>
+          <footer class="mt-5 flex flex-wrap items-center justify-between gap-3 pb-2 text-[11px] text-muted"><span class="flex items-center gap-1.5"><Icon name="check" size={12}/>{w.storageOk ? 'Trabajo guardado en este navegador' : 'Guardado no disponible; el trabajo se mantiene en esta sesión'}</span>{w.task && <Button variant="ghost" className="text-[11px]" onClick={w.nextExercise}>Siguiente ejercicio <Icon name="arrow" size={13}/></Button>}<p class="w-full pt-2 text-center text-[11px] text-muted">Semántica de conjuntos · Sin filas duplicadas · La base original no se modifica</p></footer>
         </div>
       </main>
     </div>

@@ -3,6 +3,7 @@ import datasets from '../data/datasets.json';
 import { run } from '../core/engine.js';
 import { SiteHeader } from '../components/SiteHeader.jsx';
 import { LandingHero, LandingDemo, LandingGuide, LandingMethod, LandingFooter } from '../components/LandingSections.jsx';
+import '../landing.css';
 
 const heroRows = datasets[0].relations.Casa.slice(0, 5).map(({ numCasa, ciudad, precio }) => ({ numCasa, ciudad, precio }));
 
