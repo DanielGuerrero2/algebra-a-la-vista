@@ -198,19 +198,19 @@ Ejemplo ilustrativo de estructura:
 | Relación | Columnas |
 | --- | --- |
 | `Vendedor` | `numVend`, `nombre`, `apellido`, `celular` |
-| `Casa` | `numCasa`, `calle`, `numero`, `colonea`, `ciudad`, `precio` |
+| `Casa` | `numCasa`, `calle`, `numero`, `colonia`, `ciudad`, `precio` |
 | `Ventas` | `numVend`, `numCasa`, `fecha` |
 | `Clientes` | `numCliente`, `nombre`, `apellido`, `direccion`, `telefono`, `poblacion` |
 | `Productos` | `codProducto`, `descripcion`, `precio` |
 | `Venta` | `idVenta`, `codProducto`, `numCliente`, `cantidad` |
-| `Libro` | `numSerie`, `titulo`, `tema`, `cveAutor`, `cveEdit`, `pagunas` |
-| `Autor` | `cveAutor`, `nombre`, `apellido`, `nacionalidad`, `profecion` |
+| `Libro` | `numSerie`, `titulo`, `tema`, `cveAutor`, `cveEdit`, `paginas` |
+| `Autor` | `cveAutor`, `nombre`, `apellido`, `nacionalidad`, `profesion` |
 | `Editorial` | `cveEdit`, `editorial`, `direccion`, `ciudad`, `pais` |
 | `Mascotas` | `noRegMasc`, `nomMasc`, `raza`, `edadMasc`, `tipo`, `peso`, `cveResponsable` |
 | `Responsables` | `cveResponsable`, `nomResp`, `edadResp`, `telefono` |
 | `Concursos` | `noConcurso`, `fecha`, `premio`, `noRegMasc` |
 
-Se conserva la escritura original de campos como `colonea`, `pagunas` y `profecion`. Las consultas deben utilizar esos nombres exactos. `Venta` y `Ventas` son relaciones diferentes y pertenecen a bases distintas.
+Las consultas deben utilizar los nombres exactos de cada relación y columna. `Venta` y `Ventas` son relaciones diferentes y pertenecen a bases distintas.
 
 Los tipos de las tablas de ejemplo son `number` y `string`. Los teléfonos están almacenados como números y `fecha` como texto; no existe un tipo fecha específico en el intérprete.
 

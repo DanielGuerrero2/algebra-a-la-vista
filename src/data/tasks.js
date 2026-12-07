@@ -15,9 +15,9 @@ export const TASKS=[[
 ],[
 'Muestra los títulos de libros escritos por autores con nacionalidad MX.',
 'Muestra las editoriales con pais MX que publican libros de tema Sistemas escritos por autores de nacionalidad distinta de MX.',
-'Añade a Autor: cveAutor 2100, Carlos, Ruiz, nacionalidad ESP y profecion Escritor.',
+'Añade a Autor: cveAutor 2100, Carlos, Ruiz, nacionalidad ESP y profesion Escritor.',
 'Cambia el tema de los libros 159753 y 159851 a Base de Datos. Conserva las demás filas y columnas.',
-'Muestra titulo y editorial de los libros cuyo autor tenga profecion Catedratico.',
+'Muestra titulo y editorial de los libros cuyo autor tenga profesion Catedratico.',
 'Retira los libros escritos por el autor de nombre Rogers. Devuelve la relación Libro con todas sus columnas.'
 ],[
 'Muestra placaVehiculo, descripcionVehiuculo, marca y modelo de los Chevrolet reparados durante marzo de 2013.',

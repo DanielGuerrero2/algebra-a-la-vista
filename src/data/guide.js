@@ -23,8 +23,8 @@ export const GUIDE_EXAMPLES = [
     join: 'Libro ⋈ Autor',
     steps: [
       { title: 'Parte de una tabla', expression: 'Libro', text: 'Libro es la relación de entrada. Cada fila es un libro y cada columna describe uno de sus datos.' },
-      { title: 'Filtra las filas', expression: 'σ pagunas > 500 (Libro)', text: 'σ (selección) conserva los libros con más de 500 páginas. La columna se llama pagunas en esta base; escríbela tal como aparece.' },
-      { title: 'Elige las columnas', expression: 'π titulo, pagunas (σ pagunas > 500 (Libro))', text: 'π (proyección) conserva titulo y pagunas del resultado anterior. También elimina filas duplicadas.' },
+      { title: 'Filtra las filas', expression: 'σ paginas > 500 (Libro)', text: 'σ (selección) conserva los libros con más de 500 páginas. Las columnas se mantienen.' },
+      { title: 'Elige las columnas', expression: 'π titulo, paginas (σ paginas > 500 (Libro))', text: 'π (proyección) conserva titulo y paginas del resultado anterior. También elimina filas duplicadas.' },
     ],
   },
   {
@@ -61,7 +61,7 @@ const operationSettings = [
     divisionText: 'Busca clientes que compraron todos los productos que compró el cliente 14.',
   },
   {
-    source: 'Libro', condition: 'pagunas > 500', subset: "tema = 'Sistemas'",
+    source: 'Libro', condition: 'paginas > 500', subset: "tema = 'Sistemas'",
     join: 'Libro ⋈ Autor',
     division: 'π cveAutor, numSerie (Libro) ÷ π numSerie (σ cveAutor = 1752 (Libro))',
     divisionText: 'Busca autores relacionados con todos los libros de la autora 1752.',

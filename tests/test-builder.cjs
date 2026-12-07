@@ -22,7 +22,7 @@ assert.equal(m.builderIssue({op:'join',table:''},casa)?.field,'table');
 assert.equal(m.builderIssue({op:'insert',row:{}},casa)?.field,'row-numCasa');
 assert.equal(m.builderIssue({op:'update',filters:[chih],field:'precio',value:null},casa)?.field,'value');
 assert.equal(m.builderIssue({op:'union',other:''},casa)?.field,'other');
-assert.equal(evaluate("σ precio > 99999999 (Casa)",{op:'insert',row:{numCasa:999,calle:'Prueba',numero:1,colonea:'Prueba',ciudad:'Chih',precio:1}}).rows.length,1);
+assert.equal(evaluate("σ precio > 99999999 (Casa)",{op:'insert',row:{numCasa:999,calle:'Prueba',numero:1,colonia:'Prueba',ciudad:'Chih',precio:1}}).rows.length,1);
 assert.equal(evaluate('Vendedor',{op:'join',table:'Ventas'}).rows.length,5);
 assert.equal(m.suggestJoinTable(run('Vendedor',db),db),'Ventas');
 assert.equal(m.suggestJoinTable(run('Vendedor ⋈ Ventas',db),db),'Casa');

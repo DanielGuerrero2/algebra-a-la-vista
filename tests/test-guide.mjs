@@ -21,7 +21,7 @@ test('la primera consulta permite encontrar las tres casas de más de un millón
 const expected = [
   [{ ciudad: 'Chih', precio: 1050000 }, { ciudad: 'Jimenez', precio: 1021000 }, { ciudad: 'Delicias', precio: 1500000 }],
   [{ descripcion: 'Boliler 30 g', precio: 3000 }, { descripcion: 'Calentador 20 g', precio: 2530 }],
-  [{ titulo: 'Estructura de Datos', pagunas: 568 }, { titulo: 'Inteligencia Artificial', pagunas: 805 }],
+  [{ titulo: 'Estructura de Datos', paginas: 568 }, { titulo: 'Inteligencia Artificial', paginas: 805 }],
   [{ placaVehiculo: 15554, modelo: 'Nova' }, { placaVehiculo: 16653, modelo: 'Spark' }, { placaVehiculo: 16654, modelo: 'Aveo' }],
   [{ nomMasc: 'Beky', raza: 'Labrador' }, { nomMasc: 'Dolly', raza: 'Esnauzer' }],
 ];

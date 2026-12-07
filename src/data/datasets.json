@@ -18,7 +18,7 @@
       },
       {
         "title": "4 Aumento de 500000 pesos a las casas de Chih",
-        "expression": "(Casa - (sigma ciudad = 'Chih' (Casa)))union{  numCasa:number, calle:string, numero:number, colonea:string, ciudad:string,  precio:number  1024, 'Orquideas', 135, 'Jardines', 'Chih', 1200000  1027, 'Claveles', 145, 'Jardines', 'Chih', 1550000  1029, 'Claveles', 148, 'Jardines', 'Chih', 1350000}",
+        "expression": "(Casa - (sigma ciudad = 'Chih' (Casa)))union{  numCasa:number, calle:string, numero:number, colonia:string, ciudad:string,  precio:number  1024, 'Orquideas', 135, 'Jardines', 'Chih', 1200000  1027, 'Claveles', 145, 'Jardines', 'Chih', 1550000  1029, 'Claveles', 148, 'Jardines', 'Chih', 1350000}",
         "description": "El aumento es de 500000 pesos por casa. Se sustituyen las tres filas de Chih por sus versiones actualizadas; las casas de las otras ciudades conservan su precio."
       },
       {
@@ -59,7 +59,7 @@
           "numCasa": 1024,
           "calle": "Orquideas",
           "numero": 135,
-          "colonea": "Jardines",
+          "colonia": "Jardines",
           "ciudad": "Chih",
           "precio": 700000
         },
@@ -67,7 +67,7 @@
           "numCasa": 1027,
           "calle": "Claveles",
           "numero": 145,
-          "colonea": "Jardines",
+          "colonia": "Jardines",
           "ciudad": "Chih",
           "precio": 1050000
         },
@@ -75,7 +75,7 @@
           "numCasa": 1029,
           "calle": "Claveles",
           "numero": 148,
-          "colonea": "Jardines",
+          "colonia": "Jardines",
           "ciudad": "Chih",
           "precio": 850000
         },
@@ -83,7 +83,7 @@
           "numCasa": 1090,
           "calle": "Margaritas",
           "numero": 120,
-          "colonea": "Rosario",
+          "colonia": "Rosario",
           "ciudad": "Jimenez",
           "precio": 1021000
         },
@@ -91,7 +91,7 @@
           "numCasa": 1099,
           "calle": "Margaritas",
           "numero": 123,
-          "colonea": "Rosario",
+          "colonia": "Rosario",
           "ciudad": "Jimenez",
           "precio": 450000
         },
@@ -99,7 +99,7 @@
           "numCasa": 2001,
           "calle": "Gardenias",
           "numero": 158,
-          "colonea": "Gloria",
+          "colonia": "Gloria",
           "ciudad": "Delicias",
           "precio": 1500000
         },
@@ -107,7 +107,7 @@
           "numCasa": 3001,
           "calle": "Rosas",
           "numero": 145,
-          "colonea": "Juarez",
+          "colonia": "Juarez",
           "ciudad": "Juarez",
           "precio": 450000
         }
@@ -297,22 +297,22 @@
       },
       {
         "title": "3 Alta de un autor extranjero",
-        "expression": "Autor union {  cveAutor:number, nombre:string, apellido:string, nacionalidad:string, profecion:string  2100, 'Carlos', 'Ruiz', 'ESP', 'Escritor'}",
+        "expression": "Autor union {  cveAutor:number, nombre:string, apellido:string, nacionalidad:string, profesion:string  2100, 'Carlos', 'Ruiz', 'ESP', 'Escritor'}",
         "description": "Se propone un autor de nacionalidad española. Su clave 2100 no existe en la tabla inicial."
       },
       {
         "title": "4 Cambio de tema a Base de Datos",
-        "expression": "(  Libro - (sigma numSerie = 159753 or numSerie = 159851 (Libro)))union{  numSerie:number, titulo:string, tema:string, cveAutor:number, cveEdit:number,  pagunas:number  159753, 'Estructura de Datos', 'Base de Datos', 1512, 1205, 463  159851, 'Estructura de Datos', 'Base de Datos', 1752, 1211, 568}",
+        "expression": "(  Libro - (sigma numSerie = 159753 or numSerie = 159851 (Libro)))union{  numSerie:number, titulo:string, tema:string, cveAutor:number, cveEdit:number,  paginas:number  159753, 'Estructura de Datos', 'Base de Datos', 1512, 1205, 463  159851, 'Estructura de Datos', 'Base de Datos', 1752, 1211, 568}",
         "description": "Los libros 159753 y 159851 cambian a Base de Datos. Se conservan sus demás atributos."
       },
       {
         "title": "5 Libros de autores catedráticos y sus editoriales",
-        "expression": "pi titulo, editorial (  sigma profecion = 'Catedratico' (    Libro join Autor join Editorial  ))",
+        "expression": "pi titulo, editorial (  sigma profesion = 'Catedratico' (    Libro join Autor join Editorial  ))",
         "description": "Se obtienen dos combinaciones de título y editorial. FrontPage 2000 no aparece porque la editorial 2000 no existe en el catálogo."
       },
       {
         "title": "6 Baja de los libros de Rogers",
-        "expression": "Libro - (  pi numSerie, titulo, tema, cveAutor, cveEdit, pagunas (    sigma nombre = 'Rogers' (      Libro join Autor    )  ))",
+        "expression": "Libro - (  pi numSerie, titulo, tema, cveAutor, cveEdit, paginas (    sigma nombre = 'Rogers' (      Libro join Autor    )  ))",
         "description": "El resultado conserva los cinco libros. Rogers tiene cveAutor 2000, pero ningún libro está asociado a esa clave. En FrontPage 2000, el valor 2000 corresponde a cveEdit; su autora es Silvia Guardati, con clave 1752."
       }
     ],
@@ -324,7 +324,7 @@
           "tema": "Sistemas",
           "cveAutor": 1512,
           "cveEdit": 1205,
-          "pagunas": 463
+          "paginas": 463
         },
         {
           "numSerie": 159850,
@@ -332,7 +332,7 @@
           "tema": "Matematicas",
           "cveAutor": 1635,
           "cveEdit": 1207,
-          "pagunas": 231
+          "paginas": 231
         },
         {
           "numSerie": 159851,
@@ -340,7 +340,7 @@
           "tema": "Sistemas",
           "cveAutor": 1752,
           "cveEdit": 1211,
-          "pagunas": 568
+          "paginas": 568
         },
         {
           "numSerie": 159952,
@@ -348,7 +348,7 @@
           "tema": "Sistemas",
           "cveAutor": 1209,
           "cveEdit": 1209,
-          "pagunas": 805
+          "paginas": 805
         },
         {
           "numSerie": 160001,
@@ -356,7 +356,7 @@
           "tema": "Diseno Web",
           "cveAutor": 1752,
           "cveEdit": 2000,
-          "pagunas": 392
+          "paginas": 392
         }
       ],
       "Autor": [
@@ -365,35 +365,35 @@
           "nombre": "Osvaldo",
           "apellido": "Cairo",
           "nacionalidad": "MX",
-          "profecion": "Catedratico"
+          "profesion": "Catedratico"
         },
         {
           "cveAutor": 1635,
           "nombre": "Agustin",
           "apellido": "Montano",
           "nacionalidad": "MX",
-          "profecion": "Matematico"
+          "profesion": "Matematico"
         },
         {
           "cveAutor": 1752,
           "nombre": "Silvia",
           "apellido": "Guardati",
           "nacionalidad": "ESP",
-          "profecion": "Catedratico"
+          "profesion": "Catedratico"
         },
         {
           "cveAutor": 1956,
           "nombre": "Patrick",
           "apellido": "Hernry",
           "nacionalidad": "EUA",
-          "profecion": "Doctor"
+          "profesion": "Doctor"
         },
         {
           "cveAutor": 2000,
           "nombre": "Rogers",
           "apellido": "Cadenhead",
           "nacionalidad": "EUA",
-          "profecion": "Disenador"
+          "profesion": "Disenador"
         }
       ],
       "Editorial": [

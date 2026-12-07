@@ -35,9 +35,9 @@ test('las comillas escapadas y los paréntesis dentro de texto son válidos', ()
   assert.equal(diagnoseExpression("σ ciudad = 'O''Hare (Norte)' (Casa)", db), null);
 });
 test('las sugerencias usan nombres de la base activa', () => {
-  const library = { Libro: [{ titulo: 'Álgebra', pagunas: 300 }] };
-  assert.match(diagnoseExpression('π precio (Libro)', library).hint, /π titulo, pagunas \(Libro\)/);
-  assert.doesNotMatch(diagnoseExpression("σ pagunas > '300' (Libro)", library).hint, /Casa|precio|ciudad/);
+  const library = { Libro: [{ titulo: 'Álgebra', paginas: 300 }] };
+  assert.match(diagnoseExpression('π precio (Libro)', library).hint, /π titulo, paginas \(Libro\)/);
+  assert.doesNotMatch(diagnoseExpression("σ paginas > '300' (Libro)", library).hint, /Casa|precio|ciudad/);
 });
 test('explica una operación imposible por tipos incompatibles', () => {
   const diagnostic = diagnoseExpression("Casa ⋈ { precio:string 'alto' }", db);

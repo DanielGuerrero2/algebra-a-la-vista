@@ -72,7 +72,7 @@
           "numCasa",
           "calle",
           "numero",
-          "colonea",
+          "colonia",
           "ciudad",
           "precio"
         ],
@@ -81,7 +81,7 @@
             "numCasa": 1024,
             "calle": "Orquideas",
             "numero": 135,
-            "colonea": "Jardines",
+            "colonia": "Jardines",
             "ciudad": "Chih",
             "precio": 1200000
           },
@@ -89,7 +89,7 @@
             "numCasa": 1027,
             "calle": "Claveles",
             "numero": 145,
-            "colonea": "Jardines",
+            "colonia": "Jardines",
             "ciudad": "Chih",
             "precio": 1550000
           },
@@ -97,7 +97,7 @@
             "numCasa": 1029,
             "calle": "Claveles",
             "numero": 148,
-            "colonea": "Jardines",
+            "colonia": "Jardines",
             "ciudad": "Chih",
             "precio": 1350000
           },
@@ -105,7 +105,7 @@
             "numCasa": 1090,
             "calle": "Margaritas",
             "numero": 120,
-            "colonea": "Rosario",
+            "colonia": "Rosario",
             "ciudad": "Jimenez",
             "precio": 1021000
           },
@@ -113,7 +113,7 @@
             "numCasa": 1099,
             "calle": "Margaritas",
             "numero": 123,
-            "colonea": "Rosario",
+            "colonia": "Rosario",
             "ciudad": "Jimenez",
             "precio": 450000
           },
@@ -121,7 +121,7 @@
             "numCasa": 2001,
             "calle": "Gardenias",
             "numero": 158,
-            "colonea": "Gloria",
+            "colonia": "Gloria",
             "ciudad": "Delicias",
             "precio": 1500000
           },
@@ -129,7 +129,7 @@
             "numCasa": 3001,
             "calle": "Rosas",
             "numero": 145,
-            "colonea": "Juarez",
+            "colonia": "Juarez",
             "ciudad": "Juarez",
             "precio": 450000
           }
@@ -140,7 +140,7 @@
           "numCasa",
           "calle",
           "numero",
-          "colonea",
+          "colonia",
           "ciudad",
           "precio"
         ],
@@ -149,7 +149,7 @@
             "numCasa": 1024,
             "calle": "Orquideas",
             "numero": 135,
-            "colonea": "Jardines",
+            "colonia": "Jardines",
             "ciudad": "Chih",
             "precio": 700000
           },
@@ -157,7 +157,7 @@
             "numCasa": 1027,
             "calle": "Claveles",
             "numero": 145,
-            "colonea": "Jardines",
+            "colonia": "Jardines",
             "ciudad": "Chih",
             "precio": 1050000
           },
@@ -165,7 +165,7 @@
             "numCasa": 1029,
             "calle": "Claveles",
             "numero": 148,
-            "colonea": "Jardines",
+            "colonia": "Jardines",
             "ciudad": "Chih",
             "precio": 850000
           },
@@ -173,7 +173,7 @@
             "numCasa": 1090,
             "calle": "Margaritas",
             "numero": 120,
-            "colonea": "Rosario",
+            "colonia": "Rosario",
             "ciudad": "Jimenez",
             "precio": 1021000
           },
@@ -181,7 +181,7 @@
             "numCasa": 1099,
             "calle": "Margaritas",
             "numero": 123,
-            "colonea": "Rosario",
+            "colonia": "Rosario",
             "ciudad": "Jimenez",
             "precio": 450000
           },
@@ -189,7 +189,7 @@
             "numCasa": 2001,
             "calle": "Gardenias",
             "numero": 158,
-            "colonea": "Gloria",
+            "colonia": "Gloria",
             "ciudad": "Delicias",
             "precio": 1500000
           }
@@ -545,7 +545,7 @@
           "nombre",
           "apellido",
           "nacionalidad",
-          "profecion"
+          "profesion"
         ],
         "rows": [
           {
@@ -553,42 +553,42 @@
             "nombre": "Osvaldo",
             "apellido": "Cairo",
             "nacionalidad": "MX",
-            "profecion": "Catedratico"
+            "profesion": "Catedratico"
           },
           {
             "cveAutor": 1635,
             "nombre": "Agustin",
             "apellido": "Montano",
             "nacionalidad": "MX",
-            "profecion": "Matematico"
+            "profesion": "Matematico"
           },
           {
             "cveAutor": 1752,
             "nombre": "Silvia",
             "apellido": "Guardati",
             "nacionalidad": "ESP",
-            "profecion": "Catedratico"
+            "profesion": "Catedratico"
           },
           {
             "cveAutor": 1956,
             "nombre": "Patrick",
             "apellido": "Hernry",
             "nacionalidad": "EUA",
-            "profecion": "Doctor"
+            "profesion": "Doctor"
           },
           {
             "cveAutor": 2000,
             "nombre": "Rogers",
             "apellido": "Cadenhead",
             "nacionalidad": "EUA",
-            "profecion": "Disenador"
+            "profesion": "Disenador"
           },
           {
             "cveAutor": 2100,
             "nombre": "Carlos",
             "apellido": "Ruiz",
             "nacionalidad": "ESP",
-            "profecion": "Escritor"
+            "profesion": "Escritor"
           }
         ]
       },
@@ -599,7 +599,7 @@
           "tema",
           "cveAutor",
           "cveEdit",
-          "pagunas"
+          "paginas"
         ],
         "rows": [
           {
@@ -608,7 +608,7 @@
             "tema": "Base de Datos",
             "cveAutor": 1512,
             "cveEdit": 1205,
-            "pagunas": 463
+            "paginas": 463
           },
           {
             "numSerie": 159850,
@@ -616,7 +616,7 @@
             "tema": "Matematicas",
             "cveAutor": 1635,
             "cveEdit": 1207,
-            "pagunas": 231
+            "paginas": 231
           },
           {
             "numSerie": 159851,
@@ -624,7 +624,7 @@
             "tema": "Base de Datos",
             "cveAutor": 1752,
             "cveEdit": 1211,
-            "pagunas": 568
+            "paginas": 568
           },
           {
             "numSerie": 159952,
@@ -632,7 +632,7 @@
             "tema": "Sistemas",
             "cveAutor": 1209,
             "cveEdit": 1209,
-            "pagunas": 805
+            "paginas": 805
           },
           {
             "numSerie": 160001,
@@ -640,7 +640,7 @@
             "tema": "Diseno Web",
             "cveAutor": 1752,
             "cveEdit": 2000,
-            "pagunas": 392
+            "paginas": 392
           }
         ]
       },
@@ -667,7 +667,7 @@
           "tema",
           "cveAutor",
           "cveEdit",
-          "pagunas"
+          "paginas"
         ],
         "rows": [
           {
@@ -676,7 +676,7 @@
             "tema": "Sistemas",
             "cveAutor": 1512,
             "cveEdit": 1205,
-            "pagunas": 463
+            "paginas": 463
           },
           {
             "numSerie": 159850,
@@ -684,7 +684,7 @@
             "tema": "Matematicas",
             "cveAutor": 1635,
             "cveEdit": 1207,
-            "pagunas": 231
+            "paginas": 231
           },
           {
             "numSerie": 159851,
@@ -692,7 +692,7 @@
             "tema": "Sistemas",
             "cveAutor": 1752,
             "cveEdit": 1211,
-            "pagunas": 568
+            "paginas": 568
           },
           {
             "numSerie": 159952,
@@ -700,7 +700,7 @@
             "tema": "Sistemas",
             "cveAutor": 1209,
             "cveEdit": 1209,
-            "pagunas": 805
+            "paginas": 805
           },
           {
             "numSerie": 160001,
@@ -708,7 +708,7 @@
             "tema": "Diseno Web",
             "cveAutor": 1752,
             "cveEdit": 2000,
-            "pagunas": 392
+            "paginas": 392
           }
         ]
       }
